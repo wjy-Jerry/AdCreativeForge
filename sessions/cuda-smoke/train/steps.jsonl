@@ -1,0 +1,5 @@
+{"step": 0, "validation_loss": 0.07617221462229888, "seconds": 0.0}
+{"step": 1, "loss": 0.05637778341770172, "seconds": 1.078147546000082, "optimizer_updated": true, "peak_allocated_mib": 1843.3310546875, "peak_reserved_mib": 1992.0}
+{"step": 2, "loss": 0.09166909754276276, "seconds": 0.5195573849998709, "optimizer_updated": true, "peak_allocated_mib": 1849.4130859375, "peak_reserved_mib": 1998.0, "validation_loss": 0.07589432162543137}
+{"step": 3, "loss": 0.1950206607580185, "seconds": 0.8945515839998279, "optimizer_updated": true, "peak_allocated_mib": 2092.8603515625, "peak_reserved_mib": 2128.0}
+{"step": 4, "loss": 0.01873540785163641, "seconds": 0.36904910199996266, "optimizer_updated": true, "peak_allocated_mib": 2092.8603515625, "peak_reserved_mib": 2128.0, "validation_loss": 0.07556927980234225}

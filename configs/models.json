@@ -1,0 +1,99 @@
+{
+  "sd15": {
+    "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "files": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "tokenizer/merges.txt",
+      "tokenizer/vocab.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/special_tokens_map.json",
+      "text_encoder/config.json",
+      "text_encoder/model.fp16.safetensors",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors",
+      "safety_checker/config.json",
+      "safety_checker/model.fp16.safetensors",
+      "feature_extractor/preprocessor_config.json"
+    ]
+  },
+  "ip": {
+    "id": "h94/IP-Adapter",
+    "revision": "018e402774aeeddd60609b4ecdb7e298259dc729",
+    "files": [
+      "models/image_encoder/config.json",
+      "models/image_encoder/model.safetensors",
+      "models/ip-adapter_sd15.safetensors"
+    ]
+  },
+  "clip": {
+    "id": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "files": [
+      "config.json",
+      "merges.txt",
+      "preprocessor_config.json",
+      "special_tokens_map.json",
+      "tokenizer_config.json",
+      "tokenizer.json",
+      "vocab.json",
+      "pytorch_model.bin"
+    ]
+  },
+  "dino": {
+    "id": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "files": [
+      "config.json",
+      "preprocessor_config.json",
+      "model.safetensors"
+    ]
+  },
+  "qwen": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json",
+      "merges.txt"
+    ]
+  },
+  "svd": {
+    "id": "stabilityai/stable-video-diffusion-img2vid-xt",
+    "revision": "9e43909513c6714f1bc78bcb44d96e733cd242aa",
+    "files": [
+      "LICENSE.md",
+      "feature_extractor/preprocessor_config.json",
+      "image_encoder/config.json",
+      "image_encoder/model.fp16.safetensors",
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "vlm": {
+    "id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+    "revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "preprocessor_config.json",
+      "processor_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "special_tokens_map.json",
+      "chat_template.json"
+    ]
+  }
+}

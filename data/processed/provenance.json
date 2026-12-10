@@ -1,0 +1,17 @@
+{
+  "seed": 173,
+  "products": {
+    "train": 36,
+    "val": 8,
+    "test": 12
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "listings": {
+    "url": "https://amazon-berkeley-objects.s3.amazonaws.com/archives/abo-listings.tar",
+    "sha256": "b7f7ceacb328fa5ab6e143b88e1f948443a877cfc95b67ff09c8ebabd50644e3"
+  },
+  "image_index": {
+    "url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/metadata/images.csv.gz",
+    "sha256": "915263ef354d7a5d3503e899e610082f510c0011cccd5b4dc4f4c5efa86ef539"
+  }
+}

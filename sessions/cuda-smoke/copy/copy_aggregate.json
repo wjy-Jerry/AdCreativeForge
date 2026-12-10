@@ -1,0 +1,30 @@
+{
+  "en-False": {
+    "n": 1,
+    "color_mentioned": 1.0,
+    "category_mentioned": 0.0,
+    "language_script_match": 1.0,
+    "heuristic_claim_flags": 1.0
+  },
+  "en-True": {
+    "n": 1,
+    "color_mentioned": 1.0,
+    "category_mentioned": 1.0,
+    "language_script_match": 1.0,
+    "heuristic_claim_flags": 0.0
+  },
+  "zh-False": {
+    "n": 1,
+    "color_mentioned": 0.0,
+    "category_mentioned": 0.0,
+    "language_script_match": 0.0,
+    "heuristic_claim_flags": 1.0
+  },
+  "zh-True": {
+    "n": 1,
+    "color_mentioned": 0.0,
+    "category_mentioned": 0.0,
+    "language_script_match": 0.0,
+    "heuristic_claim_flags": 0.0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "python": "3.10.21",
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch": "2.1.2+cu121",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "vram_bytes": 8585216000,
+  "preprocess_and_load_seconds": 104.60259266799994,
+  "trainable_parameters": 797184,
+  "training_images": 72,
+  "validation_images": 6
+}

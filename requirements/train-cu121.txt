@@ -1,0 +1,10 @@
+# Install torch==2.1.2 from the CUDA 12.1 index first.
+diffusers==0.30.3
+transformers==4.44.2
+accelerate==0.34.2
+peft==0.12.0
+huggingface-hub==0.24.7
+tokenizers==0.19.1
+safetensors==0.4.5
+Pillow==12.3.0
+numpy==1.24.4

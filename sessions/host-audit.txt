@@ -1,0 +1,12 @@
+Client date: 2026-12-10
+Host OS: Windows
+Guest: Ubuntu WSL2
+Kernel: Linux 5.15.167.4-microsoft-standard-WSL2
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+Driver: 572.83
+GPU total reported by nvidia-smi: 8188 MiB
+GPU free during initial audit: 7928 MiB
+Initial guest Python: 3.12.3
+CUDA smoke: existing Python 3.10.21, PyTorch 2.1.2+cu121 with a project-local dependency overlay
+CUDA device probe: torch.zeros(1, device="cuda") returned tensor([0.], device="cuda:0")
+WSL reports that its NAT guest cannot mirror the Windows localhost proxy. Public S3 and Hugging Face HTTPS requests responded from the guest.
