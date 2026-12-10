@@ -1,0 +1,352 @@
+{
+  "rankings": {
+    "view_0_image_to_text": {
+      "all": {
+        "n": 64,
+        "recall@1": 0.640625,
+        "recall@5": 0.921875,
+        "recall@10": 0.984375,
+        "mrr": 0.7670355902777778
+      },
+      "unique_description": {
+        "n": 55,
+        "recall@1": 0.6,
+        "recall@5": 0.9090909090909091,
+        "recall@10": 0.9818181818181818,
+        "mrr": 0.7380050505050505
+      },
+      "by_category": {
+        "chair": {
+          "n": 16,
+          "recall@1": 0.6875,
+          "recall@5": 1,
+          "recall@10": 1,
+          "mrr": 0.8177083333333334
+        },
+        "handbag": {
+          "n": 16,
+          "recall@1": 0.8125,
+          "recall@5": 1,
+          "recall@10": 1,
+          "mrr": 0.90625
+        },
+        "phone case": {
+          "n": 16,
+          "recall@1": 0.5,
+          "recall@5": 0.8125,
+          "recall@10": 0.9375,
+          "mrr": 0.6358506944444444
+        },
+        "shoe": {
+          "n": 16,
+          "recall@1": 0.5625,
+          "recall@5": 0.875,
+          "recall@10": 1,
+          "mrr": 0.7083333333333334
+        }
+      }
+    },
+    "view_0_text_to_image": {
+      "all": {
+        "n": 64,
+        "recall@1": 0.609375,
+        "recall@5": 0.90625,
+        "recall@10": 1,
+        "mrr": 0.7521205357142857
+      },
+      "unique_description": {
+        "n": 55,
+        "recall@1": 0.5454545454545454,
+        "recall@5": 0.8909090909090909,
+        "recall@10": 1,
+        "mrr": 0.7115584415584415
+      },
+      "by_category": {
+        "chair": {
+          "n": 16,
+          "recall@1": 0.625,
+          "recall@5": 1,
+          "recall@10": 1,
+          "mrr": 0.8125
+        },
+        "handbag": {
+          "n": 16,
+          "recall@1": 0.875,
+          "recall@5": 1,
+          "recall@10": 1,
+          "mrr": 0.9270833333333334
+        },
+        "phone case": {
+          "n": 16,
+          "recall@1": 0.4375,
+          "recall@5": 0.8125,
+          "recall@10": 1,
+          "mrr": 0.6089285714285714
+        },
+        "shoe": {
+          "n": 16,
+          "recall@1": 0.5,
+          "recall@5": 0.8125,
+          "recall@10": 1,
+          "mrr": 0.6599702380952381
+        }
+      }
+    },
+    "view_1_image_to_text": {
+      "all": {
+        "n": 64,
+        "recall@1": 0.34375,
+        "recall@5": 0.8125,
+        "recall@10": 0.953125,
+        "mrr": 0.5402975063131313
+      },
+      "unique_description": {
+        "n": 55,
+        "recall@1": 0.32727272727272727,
+        "recall@5": 0.8,
+        "recall@10": 0.9636363636363636,
+        "mrr": 0.5309963269054178
+      },
+      "by_category": {
+        "chair": {
+          "n": 16,
+          "recall@1": 0.375,
+          "recall@5": 1,
+          "recall@10": 1,
+          "mrr": 0.6197916666666666
+        },
+        "handbag": {
+          "n": 16,
+          "recall@1": 0.375,
+          "recall@5": 0.8125,
+          "recall@10": 0.9375,
+          "mrr": 0.5364109848484848
+        },
+        "phone case": {
+          "n": 16,
+          "recall@1": 0.3125,
+          "recall@5": 0.625,
+          "recall@10": 0.9375,
+          "mrr": 0.4534722222222222
+        },
+        "shoe": {
+          "n": 16,
+          "recall@1": 0.3125,
+          "recall@5": 0.8125,
+          "recall@10": 0.9375,
+          "mrr": 0.5515151515151515
+        }
+      }
+    },
+    "view_1_text_to_image": {
+      "all": {
+        "n": 64,
+        "recall@1": 0.375,
+        "recall@5": 0.859375,
+        "recall@10": 0.953125,
+        "mrr": 0.5526291416916417
+      },
+      "unique_description": {
+        "n": 55,
+        "recall@1": 0.34545454545454546,
+        "recall@5": 0.8363636363636363,
+        "recall@10": 0.9454545454545454,
+        "mrr": 0.5357866376048194
+      },
+      "by_category": {
+        "chair": {
+          "n": 16,
+          "recall@1": 0.4375,
+          "recall@5": 1,
+          "recall@10": 1,
+          "mrr": 0.6427083333333333
+        },
+        "handbag": {
+          "n": 16,
+          "recall@1": 0.5,
+          "recall@5": 0.9375,
+          "recall@10": 1,
+          "mrr": 0.6260416666666667
+        },
+        "phone case": {
+          "n": 16,
+          "recall@1": 0.1875,
+          "recall@5": 0.5625,
+          "recall@10": 0.8125,
+          "mrr": 0.3943707334332334
+        },
+        "shoe": {
+          "n": 16,
+          "recall@1": 0.375,
+          "recall@5": 0.9375,
+          "recall@10": 1,
+          "mrr": 0.5473958333333333
+        }
+      }
+    }
+  },
+  "attributes": {
+    "category": {
+      "vocabulary": [
+        "chair",
+        "handbag",
+        "phone case",
+        "shoe"
+      ],
+      "predictions": [
+        "handbag",
+        "shoe",
+        "phone case",
+        "handbag",
+        "shoe",
+        "phone case",
+        "handbag",
+        "phone case",
+        "handbag",
+        "handbag",
+        "shoe",
+        "chair",
+        "shoe",
+        "phone case",
+        "chair",
+        "handbag",
+        "chair",
+        "handbag",
+        "handbag",
+        "shoe",
+        "phone case",
+        "phone case",
+        "phone case",
+        "phone case",
+        "phone case",
+        "handbag",
+        "shoe",
+        "phone case",
+        "chair",
+        "handbag",
+        "handbag",
+        "shoe",
+        "phone case",
+        "shoe",
+        "chair",
+        "shoe",
+        "chair",
+        "phone case",
+        "phone case",
+        "shoe",
+        "chair",
+        "chair",
+        "chair",
+        "shoe",
+        "chair",
+        "shoe",
+        "handbag",
+        "handbag",
+        "chair",
+        "phone case",
+        "shoe",
+        "chair",
+        "handbag",
+        "shoe",
+        "chair",
+        "chair",
+        "shoe",
+        "handbag",
+        "phone case",
+        "phone case",
+        "chair",
+        "handbag",
+        "phone case",
+        "shoe"
+      ],
+      "correct": 60,
+      "n": 64
+    },
+    "color": {
+      "vocabulary": [
+        "beige",
+        "black",
+        "blue",
+        "brown",
+        "clear",
+        "gray",
+        "green",
+        "grey",
+        "orange",
+        "pink",
+        "red",
+        "silver",
+        "white",
+        "yellow"
+      ],
+      "predictions": [
+        "beige",
+        "red",
+        "grey",
+        "blue",
+        "white",
+        "orange",
+        "silver",
+        "blue",
+        "silver",
+        "red",
+        "brown",
+        "white",
+        "grey",
+        "grey",
+        "blue",
+        "pink",
+        "brown",
+        "blue",
+        "black",
+        "white",
+        "blue",
+        "blue",
+        "grey",
+        "black",
+        "silver",
+        "brown",
+        "white",
+        "brown",
+        "beige",
+        "brown",
+        "brown",
+        "grey",
+        "grey",
+        "black",
+        "blue",
+        "red",
+        "white",
+        "clear",
+        "blue",
+        "grey",
+        "red",
+        "brown",
+        "yellow",
+        "brown",
+        "brown",
+        "blue",
+        "red",
+        "pink",
+        "brown",
+        "green",
+        "gray",
+        "red",
+        "beige",
+        "beige",
+        "brown",
+        "red",
+        "pink",
+        "gray",
+        "silver",
+        "grey",
+        "yellow",
+        "gray",
+        "orange",
+        "black"
+      ],
+      "correct": 26,
+      "n": 64
+    }
+  }
+}

@@ -39,7 +39,7 @@ def stats():
     }
 
 
-def image_probe(manifest, model_root, output, label, setting, samples=4):
+def image_probe(manifest, model_root, output, label, setting, samples=4, steps=None):
     import torch
 
     root, output, manifest = map(Path, (model_root, output, manifest))
@@ -68,7 +68,8 @@ def image_probe(manifest, model_root, output, label, setting, samples=4):
                 )
                 pipe = SanaPipeline.from_pretrained(path, variant="fp16", torch_dtype=torch.float16, transformer=model)
             else:
-                pipe = SanaPipeline.from_pretrained(path, variant="fp16", torch_dtype=torch.float16)
+                dtype = torch.bfloat16 if setting == "bf16" else torch.float16
+                pipe = SanaPipeline.from_pretrained(path, variant="fp16", torch_dtype=dtype)
             pipe.text_encoder.to(torch.bfloat16)
             pipe.vae.to(torch.bfloat16)
             kwargs = {"guidance_scale": 4.5, "num_inference_steps": 12}
@@ -91,6 +92,8 @@ def image_probe(manifest, model_root, output, label, setting, samples=4):
 
             pipe = FluxPipeline.from_pretrained(path, torch_dtype=torch.bfloat16)
             kwargs = {"guidance_scale": 0.0, "num_inference_steps": 4, "max_sequence_length": 128}
+        if steps is not None:
+            kwargs["num_inference_steps"] = steps
         if label != "klein":
             if setting == "resident":
                 pipe.to("cuda")
@@ -237,10 +240,11 @@ if __name__ == "__main__":
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--models", required=True)
     parser.add_argument("--output", required=True)
-    parser.add_argument("--setting", choices=("resident", "offload", "sliced", "int8"), default="offload")
+    parser.add_argument("--setting", choices=("resident", "offload", "sliced", "int8", "bf16"), default="offload")
     parser.add_argument("--samples", type=int, default=4)
+    parser.add_argument("--steps", type=int)
     args = parser.parse_args()
     if args.model in {"svd", "animatediff"}:
         video_probe(args.manifest, args.models, args.output, args.model)
     else:
-        image_probe(args.manifest, args.models, args.output, args.model, args.setting, args.samples)
+        image_probe(args.manifest, args.models, args.output, args.model, args.setting, args.samples, args.steps)

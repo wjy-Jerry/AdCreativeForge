@@ -1,0 +1,22 @@
+{
+  "model_revision": "83d7a190bfd1fd070570a793d2dab5c7a3231b9d",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "seed": 21143,
+  "size": 256,
+  "max_sequence_length": 64,
+  "batch_size": 2,
+  "flow_shift": 3.0,
+  "baseline_arm": {"rank": 4, "lr": 0.0001, "steps": 48, "per_category": 18, "targets": "attention"},
+  "arms": {
+    "r4": {},
+    "r8": {"rank": 8},
+    "high_lr": {"lr": 0.0003},
+    "short": {"steps": 24},
+    "less_data": {"per_category": 8},
+    "cross_only": {"targets": "cross"}
+  },
+  "validation_examples_per_category": 4,
+  "test_examples_per_category": 3,
+  "generation_steps": 8,
+  "guidance": 4.5
+}

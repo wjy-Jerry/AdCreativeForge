@@ -1,0 +1,17 @@
+{
+  "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "seed": 13371,
+  "holdout_category": "chair",
+  "batch_size": 16,
+  "updates": 80,
+  "validate_every": 20,
+  "max_length": 64,
+  "projection_width": 128,
+  "fusion_width": 96,
+  "fusion_top_k": 10,
+  "fusion_weight": 0.35,
+  "adapter_rank": 4,
+  "adapter_blocks_per_tower": 2,
+  "learning_rates": {"head": 0.0004, "hard": 0.0004, "lora": 0.00008, "fusion": 0.0004, "transfer": 0.0004}
+}

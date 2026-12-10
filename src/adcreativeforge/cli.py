@@ -86,6 +86,7 @@ def main(argv=None):
     demo.add_argument("--metrics", required=True)
     demo.add_argument("--manifest", required=True)
     demo.add_argument("--copy")
+    demo.add_argument("--research", help="v0.3 evidence directory for the optional retrieval and video tabs")
     args = cli.parse_args(argv)
     if args.command == "prepare":
         from .data import prepare
@@ -127,7 +128,7 @@ def main(argv=None):
         print(image_to_video(args.source, args.output, args.model, args.revision, args.dino, args.seed))
     elif args.command == "demo":
         from .demo import launch
-        launch(args.benchmark, args.metrics, args.manifest, args.copy)
+        launch(args.benchmark, args.metrics, args.manifest, args.copy, args.research)
 
 
 if __name__ == "__main__":

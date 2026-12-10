@@ -1,0 +1,17 @@
+{
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "sampling_seed": 28118,
+  "products_per_category": 3,
+  "seeds": [747, 2001, 922, 6803],
+  "size": 320,
+  "steps": 8,
+  "base_cfg": 6.0,
+  "inpaint_cfg": 4.5,
+  "inpaint_strength": 0.8,
+  "ip_scale": 0.85,
+  "identity_threshold": 0.52,
+  "shape_threshold": 0.65,
+  "background_threshold": 0.22,
+  "color_threshold": 38.0,
+  "rank_weights": {"reference_dino": 0.45, "clip": 0.15, "background": 0.22, "local_texture": 0.1, "shape_patch_iou": 0.08}
+}

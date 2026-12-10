@@ -1,0 +1,86 @@
+{
+  "id": "Efficient-Large-Model/SANA-Video_2B_480p_diffusers",
+  "revision": "db5f398b13ca086d09a50ce156c20527773841b1",
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 11358,
+      "sha256": null
+    },
+    {
+      "path": "model_index.json",
+      "size": 414,
+      "sha256": null
+    },
+    {
+      "path": "scheduler/scheduler_config.json",
+      "size": 909,
+      "sha256": null
+    },
+    {
+      "path": "text_encoder/config.json",
+      "size": 1460,
+      "sha256": null
+    },
+    {
+      "path": "text_encoder/model-00001-of-00002.safetensors",
+      "size": 4988024144,
+      "sha256": "e909230aabafad02d097c7dc02f2ae062b4e6b0593477c1f07679d277e09ce71"
+    },
+    {
+      "path": "text_encoder/model-00002-of-00002.safetensors",
+      "size": 240691624,
+      "sha256": "48e14f6b7a917e54cabc4ff2047ac2bfe0dae663e771eed3a8acf4ea27dcac18"
+    },
+    {
+      "path": "text_encoder/model.safetensors.index.json",
+      "size": 22531,
+      "sha256": null
+    },
+    {
+      "path": "tokenizer/special_tokens_map.json",
+      "size": 636,
+      "sha256": null
+    },
+    {
+      "path": "tokenizer/tokenizer.json",
+      "size": 34362873,
+      "sha256": "5f7eee611703c5ce5d1eee32d9cdcfe465647b8aff0c1dfb3bed7ad7dbb05060"
+    },
+    {
+      "path": "tokenizer/tokenizer_config.json",
+      "size": 46409,
+      "sha256": null
+    },
+    {
+      "path": "transformer/config.json",
+      "size": 683,
+      "sha256": null
+    },
+    {
+      "path": "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "size": 4949628208,
+      "sha256": "714048c98ea3ce4debd901576ea7fdfabec8c27225011510290c984aa2bd876e"
+    },
+    {
+      "path": "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "size": 3277877552,
+      "sha256": "a1d92ca24d0b03386b6bf050b1a532c2d2a42a374a72c2f9c64b2fab87a655af"
+    },
+    {
+      "path": "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "size": 50439,
+      "sha256": null
+    },
+    {
+      "path": "vae/config.json",
+      "size": 953,
+      "sha256": null
+    },
+    {
+      "path": "vae/diffusion_pytorch_model.safetensors",
+      "size": 507591892,
+      "sha256": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793"
+    }
+  ]
+}

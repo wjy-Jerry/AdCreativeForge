@@ -1,0 +1,21 @@
+{
+  "model_revision": "9e43909513c6714f1bc78bcb44d96e733cd242aa",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "sampling_seed": 30389,
+  "baseline": {"width": 256, "height": 160, "frames": 9, "steps": 7, "motion": 127, "augmentation": 0.02, "max_guidance": 3.0, "latent_correlation": 0.0, "seed": 502},
+  "variants": {
+    "low_motion": {"motion": 48},
+    "more_steps": {"steps": 14},
+    "more_pixels": {"width": 384, "height": 224},
+    "shorter": {"frames": 5},
+    "image_guidance": {"augmentation": 0.005, "max_guidance": 4.5},
+    "shared_noise": {"latent_correlation": 0.35},
+    "alternate_seed": {"seed": 193},
+    "joint": {"motion": 48, "augmentation": 0.005, "max_guidance": 4.5, "latent_correlation": 0.35, "steps": 14}
+  },
+  "validation_per_category": 1,
+  "test_per_category": 3,
+  "minimum_full_frame_mae": 0.008,
+  "minimum_foreground_mae": 0.005,
+  "fps": 7
+}

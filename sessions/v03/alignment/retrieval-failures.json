@@ -1,0 +1,90 @@
+[
+  {
+    "index": 11,
+    "rank": 4,
+    "first": 36,
+    "group_size": 1,
+    "top": [
+      36,
+      28,
+      34,
+      11,
+      14,
+      54,
+      16,
+      40,
+      60,
+      41
+    ],
+    "view": 1,
+    "direction": "image_to_text",
+    "sku": "B0871D4XPB",
+    "first_sku": "B0857JM2NK"
+  },
+  {
+    "index": 8,
+    "rank": 7,
+    "first": 57,
+    "group_size": 1,
+    "top": [
+      57,
+      61,
+      18,
+      25,
+      30,
+      3,
+      8,
+      50,
+      12,
+      1
+    ],
+    "view": 1,
+    "direction": "image_to_text",
+    "sku": "B07JGLN4PF",
+    "first_sku": "B074YR4LQS"
+  },
+  {
+    "index": 32,
+    "rank": 13,
+    "first": 23,
+    "group_size": 1,
+    "top": [
+      23,
+      21,
+      27,
+      37,
+      62,
+      22,
+      59,
+      2,
+      20,
+      49
+    ],
+    "view": 1,
+    "direction": "image_to_text",
+    "sku": "B083P8J6RM",
+    "first_sku": "B083P9BCKW"
+  },
+  {
+    "index": 39,
+    "rank": 12,
+    "first": 63,
+    "group_size": 1,
+    "top": [
+      63,
+      33,
+      59,
+      7,
+      42,
+      60,
+      45,
+      22,
+      12,
+      57
+    ],
+    "view": 1,
+    "direction": "image_to_text",
+    "sku": "B07XCVX2FZ",
+    "first_sku": "B079TKFQFY"
+  }
+]

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Creative review</title>
+<style>
+:root{font:16px system-ui;color:#152233;background:#f4f7fa}body{margin:32px auto;padding:0 16px;max-width:960px}h1{font-size:1.8rem}
+article{background:white;padding:20px;border-radius:14px;border:1px solid #d4dee7}main{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+figure{margin:0}img{width:100%;aspect-ratio:1;object-fit:contain;background:#f8fafc}figcaption,summary{font-weight:650}
+fieldset{border:0;border-bottom:1px solid #e3e9ef;padding:10px 0;margin:0}legend{font-weight:600}label{margin-right:18px}
+button,input,textarea{font:inherit}button{border:1px solid #9aaebf;background:white;padding:8px 14px;border-radius:7px;cursor:pointer;margin:8px 4px 0 0}
+button#export{background:#1a5b85;color:white}.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px}
+</style>
+<h1>Creative review</h1>
+<p>Review each candidate independently. Use the reference for product identity and the brief for creative fit. Choose a tie when the difference is unclear.</p>
+<div class="top"><label>Anonymous reviewer ID <input id="reviewer" maxlength="48" placeholder="Assigned study ID"></label><span id="progress" role="status"></span></div>
+<article><p id="brief"></p><main><figure><img id="reference" alt="Source product"><figcaption>Reference</figcaption></figure><figure><img id="left" alt="Candidate A"><figcaption>A</figcaption></figure><figure><img id="right" alt="Candidate B"><figcaption>B</figcaption></figure></main>
+<form id="ratings"></form><label>Notes <textarea id="reason" rows="2" maxlength="400"></textarea></label>
+<button id="previous">Previous</button><button id="next">Next</button><button id="export">Export ratings CSV</button></article>
+<script type="application/json" id="cases">[{"id": "44d98825b88c", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "a0707a56594a", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "badcf629d756", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "699099975f8e", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "743b8d1ce6dd", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "4473a96b6180", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "2c58ccf36f29", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "06002435f13b", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "ddee23b07f6c", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "f07507c8b2dc", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "376bf8324203", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "7e8afd241a9e", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "b11520035e99", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "f15933999381", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "5d5c6c723b5d", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "3914d1ff6d91", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "df5587767f29", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "12f4730f1895", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "ee449b32313d", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "52e7f38ec391", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "2b69d7df5876", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "a422a598a589", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "568c58198810", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "c677c50b963b", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "8c53af67d698", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "c8ae0a310bdb", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "1d48c7de561d", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "7aa6b9c33fd2", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "d0e18a20a394", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "9c5b9e5c47b6", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "b7c3f4bc5b23", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "9c95f64fa8fd", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "33cb4c5ee3f0", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "48ae83d7cca3", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "60e4d8e62b07", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "55bee489dfb5", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "cfb1dc613586", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "ae9e301815a4", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "fd01662e91bd", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "85f25547359b", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "e4e6d15ae358", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "7c0bb6fc0f9b", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "3d9c6e11bf1a", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "185e1e5f7226", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "1afbcbbb224f", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "8c0e15ba31c1", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "1e991bc7ff6b", "brief": "Present the same product in a warm, clean stone retail setting."}, {"id": "43521db02432", "brief": "Present the same product in a warm, clean stone retail setting."}]</script>
+<script>
+const cases=JSON.parse(document.getElementById('cases').textContent), el=id=>document.getElementById(id);
+const dimensions=['identity','creative','overall']; let order=cases.slice(), position=0, current={};
+const reviewer=()=>el('reviewer').value.trim();
+const key=()=> 'acf-review-validation-'+reviewer();
+function persist(){ if (!reviewer()) return; try{ localStorage.setItem(key(), JSON.stringify(current)); }catch(_){} }
+function shuffle(text){
+  let state=2166136261; for(const c of text) state=Math.imul(state^c.charCodeAt(0),16777619)>>>0;
+  let values=cases.slice(); for(let i=values.length-1;i>0;i--){ state=(Math.imul(state,1664525)+1013904223)>>>0; const j=state%(i+1); [values[i],values[j]]=[values[j],values[i]]; } return values;
+}
+function progress(){const completed=Object.values(current).filter(r=>dimensions.every(d=>r[d])).length; el('progress').textContent=`${position+1} of ${order.length} · ${completed} complete`;}
+function show(){
+  const item=order[position], saved=current[item.id]||{};
+  el('brief').textContent=item.brief; el('reference').src=item.id+'-ref.png'; el('left').src=item.id+'-left.png'; el('right').src=item.id+'-right.png';
+  const form=el('ratings'); form.replaceChildren();
+  for(const d of dimensions){
+    const group=document.createElement('fieldset'), title=document.createElement('legend');
+    title.textContent=({identity:'Product identity',creative:'Creative quality',overall:'Overall preference'})[d]; group.append(title);
+    for(const [value,label] of [['left','A'],['right','B'],['tie','Tie']]){
+      const wrap=document.createElement('label'), input=document.createElement('input');
+      input.type='radio'; input.name=d; input.value=value; input.checked=saved[d]===value;
+      input.onchange=()=>{ current[item.id]={...current[item.id],[d]:value}; persist(); progress(); };
+      wrap.append(input,document.createTextNode(' '+label)); group.append(wrap);
+    } form.append(group);
+  }
+  el('reason').value=saved.reason||''; el('reason').oninput=()=>{ current[item.id]={...current[item.id],reason:el('reason').value}; persist(); };
+  el('previous').disabled=position===0; el('next').disabled=position===order.length-1; progress();
+}
+el('reviewer').onchange=()=>{ order=shuffle(reviewer()); position=0; try{current=JSON.parse(localStorage.getItem(key())||'{}');}catch(_){current={};} show(); };
+el('previous').onclick=()=>{ if(position>0) position--; show(); }; el('next').onclick=()=>{ if(position+1<order.length) position++; show(); };
+el('export').onclick=()=>{
+  if(!reviewer()){ el('reviewer').focus(); return; }
+  const completed=Object.entries(current).filter(([_,r])=>dimensions.every(d=>r[d]));
+  const escape=value=>'"'+String(value).replaceAll('"','""')+'"';
+  const header=['pair_id','reviewer','identity','creative','overall','reason'];
+  const csv=[header,...completed.map(([id,r])=>[id,reviewer(),...dimensions.map(d=>r[d]),r.reason||''])].map(row=>row.map(escape).join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a'); a.href=url; a.download='creative-ratings.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+}; show();
+</script><p>Reference photographs by Amazon.com, Amazon Berkeley Objects, CC BY 4.0.</p></html>

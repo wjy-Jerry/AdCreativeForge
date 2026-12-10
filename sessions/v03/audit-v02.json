@@ -1,0 +1,95 @@
+{
+  "release_commit": "130179a24a44bfc058945da9bd41717d253f93e6",
+  "byte_preserved_v02_evidence": true,
+  "checks": {
+    "verified_products": 240,
+    "verified_views": 480,
+    "validation_cells": 72,
+    "test_cells": 448,
+    "frozen_selection": true,
+    "training_updates": 96,
+    "extended": true
+  },
+  "weights": {
+    "checkpoint-000024": {
+      "sha256": "9d1bffe3830f73522b54fbea48093aaad99a92570791f149eea95aab24da813c",
+      "tensors": 256,
+      "elements": 797184
+    },
+    "checkpoint-000048": {
+      "sha256": "34fd1056117ec9ff5aef9b0e89ffd62552c86b50561e003caf5d5b9410c8ddde",
+      "tensors": 256,
+      "elements": 797184
+    },
+    "checkpoint-000072": {
+      "sha256": "c7922c0a3afe2054d9d2c40030c7cd03f6dafc49564f6dcadbc62d600dae5081",
+      "tensors": 256,
+      "elements": 797184
+    },
+    "checkpoint-000096": {
+      "sha256": "590c8c8c59534bc115c58bf1c2b15691e575bc4a95cf2301056a3f2e93ab7aac",
+      "tensors": 256,
+      "elements": 797184
+    }
+  },
+  "optimizer_archive_sha256": "a3e0c3ac1f81c496e3c1d79929830b10b587a5af6d33dcca8b33dd9cec310d60",
+  "optimizer_states": [
+    "sessions/v02/train/checkpoint-000024/state.pt",
+    "sessions/v02/train/checkpoint-000048/state.pt",
+    "sessions/v02/train/checkpoint-000072/state.pt",
+    "sessions/v02/train/checkpoint-000096/state.pt"
+  ],
+  "failures": {
+    "safety_filtered_candidates": [
+      "fa2f7496bbfda5be",
+      "c786374690fbffd8",
+      "281dedb203607335"
+    ],
+    "attempt_dirs": [
+      "klein-missing-chat-template",
+      "klein-positional-prompt",
+      "quantization-preflight.txt",
+      "validation-fp32"
+    ],
+    "svd_and_animatediff": {
+      "svd": [
+        {
+          "category": "chair",
+          "mean_source_cosine": 0.32112597446474767,
+          "mean_adjacent_cosine": 0.6624360512942076,
+          "seconds": 67.85575861500001
+        },
+        {
+          "category": "handbag",
+          "mean_source_cosine": 0.08026154401401679,
+          "mean_adjacent_cosine": 0.6313155982643366,
+          "seconds": 56.313370076999945
+        },
+        {
+          "category": "phone case",
+          "mean_source_cosine": 0.725853380229738,
+          "mean_adjacent_cosine": 0.8847873285412788,
+          "seconds": 55.46054211699993
+        },
+        {
+          "category": "shoe",
+          "mean_source_cosine": 0.21042204379207557,
+          "mean_adjacent_cosine": 0.6493293419480324,
+          "seconds": 55.055015044000356
+        }
+      ],
+      "animatediff": [
+        {
+          "category": "chair",
+          "mean_source_cosine": 0.09440768986112541,
+          "mean_adjacent_cosine": 0.7111047229263932,
+          "seconds": 19.807686882000326
+        }
+      ]
+    }
+  },
+  "reports": {
+    "V02_EXPERIMENTS.md": "52d1bfe6d71325ca3ebdf830ab06388f95e076191c8a4386fcb142d981a47107",
+    "V02_ACCEPTANCE.md": "9322a16a882b75c38d308808e76afe710b3a2e458eb919a9ae33e939d99951c7"
+  }
+}
