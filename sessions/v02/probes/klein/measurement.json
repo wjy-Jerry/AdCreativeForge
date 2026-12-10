@@ -5,16 +5,31 @@
   "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
   "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
   "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
-  "load_seconds": 92.84585644700019,
-  "rows": [],
+  "load_seconds": 730.9683872989999,
+  "rows": [
+    {
+      "sku": "B07FKNC3RD",
+      "category": "chair",
+      "seconds": 10.48492218299998,
+      "sha256": "9533b68dd0ee97004fe4762bcd28c98fad0927bfb33171f7136ec8eb53c47200",
+      "constant_image": false,
+      "peak_allocated_mib": 5586.6396484375,
+      "peak_reserved_mib": 5934.0
+    },
+    {
+      "sku": "B07WRL3WYP",
+      "category": "handbag",
+      "seconds": 3.4741062179999744,
+      "sha256": "93cc2362b36873a4a5e65c9aaca6a843f567822edab3f014c4abfab70e54d867",
+      "constant_image": false,
+      "peak_allocated_mib": 5586.6396484375,
+      "peak_reserved_mib": 5934.0
+    }
+  ],
   "steps": 4,
   "seed": 809,
   "height": 512,
   "width": 512,
-  "status": "failed",
-  "error_type": "ValueError",
-  "error": "Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating",
-  "peak_allocated_mib": 4966.4619140625,
-  "peak_reserved_mib": 5022.0,
-  "wall_seconds": 92.85643458300001
+  "status": "completed",
+  "wall_seconds": 744.9533253970001
 }

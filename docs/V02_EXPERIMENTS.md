@@ -108,12 +108,15 @@ All image probes use validation SKUs, 512×512 images and a locked seed of 809. 
 | SDXL Turbo FP16 offload with sliced attention | 1 | 4 | 14.43 | 5,316 |
 | Sana 600M with model CPU offload | 4 | 12 | 12.67, 6.99, 5.95, 5.84 | 5,302 |
 | Sana 600M int8 transformer with other modules offloaded | 4 | 12 | 20.91, 8.59, 8.06, 8.45 | 6,154 |
+| FLUX.2 klein 4B with NF4 transformer and text encoder on CUDA | 2 | 4 | 10.48, 3.47 | 5,934 |
 
 On the matched first SDXL SKU, resident placement and default offload produced byte-identical PNGs. Slicing did not reduce peak reservation for that sample and produced a different digest. One cold probe per setting provides feasibility measurements with limited timing comparability. Sana uses FP16 transformer weights and BF16 text encoder and VAE with model offload. [Raw probes](../sessions/v02/probes/) [Pinned checkpoint hashes](../sessions/v02/upstream-checksums.json)
 
 For Sana int8, bitsandbytes kept the quantized transformer on CUDA because that module could not move to CPU. All four images decoded. Relative to the FP16 model-offload path, this particular placement increased peak reservation by 852 MiB and increased elapsed time on every SKU. This is an end-to-end placement and quantization comparison. [Sana int8 raw run](../sessions/v02/probes/sana-int8/measurement.json)
 
 The community FLUX.1 4-bit artifact exposed weights without the `model_index.json` required by the loader. The run reached model discovery and stopped before allocating CUDA tensors. Sana int8 and FLUX.2 NF4 initially failed in Triton's extension build because the WSL environment lacked `Python.h`. Later FLUX.2 attempts reached CUDA model loading before hitting a positional prompt mismatch and a missing tokenizer chat template. The retry passes the prompt by name and includes the tokenizer template from the same pinned upstream revision. [FLUX.1 loader failure](../sessions/v02/probes/flux-alt/measurement.json) [Quantization setup failure](../sessions/v02/attempts/quantization-preflight.txt) [FLUX.2 prompt failure](../sessions/v02/attempts/klein-positional-prompt/measurement.json) [FLUX.2 tokenizer failure](../sessions/v02/attempts/klein-missing-chat-template/measurement.json)
+
+The repaired FLUX.2 run decoded nonconstant images for a chair and a handbag. Its 731 s setup includes reading large weights on a fresh WSL session from the Windows-mounted cache and converting two modules to NF4. The per-image timings exclude setup. This proves local execution for two text-to-image prompts with the selected settings. It provides no paired product identity estimate or comparison with BF16 FLUX.2. [FLUX.2 CUDA record and output](../sessions/v02/probes/klein/)
 
 ## Temporal quality
 

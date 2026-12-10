@@ -76,7 +76,7 @@ def main():
         for label, model, count in (("sdxl", "sdxl", 4), ("sdxl-resident", "sdxl", 1),
                                     ("sdxl-sliced", "sdxl", 1), ("sana", "sana", 4),
                                     ("sana-int8", "sana", 4), ("flux-alt", "flux_alt", None),
-                                    ("klein", "klein", None)):
+                                    ("klein", "klein", 2)):
             probe = run / "probes" / label
             measurement = load_config(probe / "measurement.json")
             assert measurement["manifest_sha256"] == digest(manifest)
