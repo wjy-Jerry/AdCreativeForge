@@ -1,0 +1,117 @@
+{
+  "stage": "val",
+  "config": {
+    "size": 320,
+    "steps": 8,
+    "test_seed": 747,
+    "validation_seed": 161,
+    "validation_per_category": 2,
+    "ip_scales": [
+      0.35,
+      0.65,
+      0.85
+    ],
+    "ip_cfg": [
+      4.5,
+      7
+    ],
+    "inpaint_strengths": [
+      0.55,
+      0.8,
+      0.95
+    ],
+    "inpaint_cfg": 4.5,
+    "control_scale": 0.7,
+    "base_cfg": 6,
+    "test_arms": [
+      "base",
+      "lora",
+      "ip",
+      "canny",
+      "paste",
+      "inpaint",
+      "ip_inpaint"
+    ],
+    "selection_weights": {
+      "clip": 0.35,
+      "dino": 0.45,
+      "background": 0.2
+    },
+    "bootstrap_seed": 7351,
+    "bootstrap_trials": 2000
+  },
+  "config_sha256": "397800602379369222e7dddf5b49fe6ec7f7d047a29ba1c89e232f4861baa4ad",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "adapter_sha256": null,
+  "selection_sha256": null,
+  "seed": 161,
+  "products": [
+    "B07Z7G8ZHF",
+    "B07FKNC3RD",
+    "B07WTN3XVR",
+    "B07WR363JY",
+    "B085S2T6DC",
+    "B082HR93Y5",
+    "B07X8MSS6P",
+    "B07QBCTQVB"
+  ],
+  "arms": [
+    {
+      "name": "ip@s0.35g4.5",
+      "cfg": 4.5,
+      "scale": 0.35,
+      "strength": 0.8
+    },
+    {
+      "name": "ip@s0.35g7",
+      "cfg": 7,
+      "scale": 0.35,
+      "strength": 0.8
+    },
+    {
+      "name": "ip@s0.65g4.5",
+      "cfg": 4.5,
+      "scale": 0.65,
+      "strength": 0.8
+    },
+    {
+      "name": "ip@s0.65g7",
+      "cfg": 7,
+      "scale": 0.65,
+      "strength": 0.8
+    },
+    {
+      "name": "ip@s0.85g4.5",
+      "cfg": 4.5,
+      "scale": 0.85,
+      "strength": 0.8
+    },
+    {
+      "name": "ip@s0.85g7",
+      "cfg": 7,
+      "scale": 0.85,
+      "strength": 0.8
+    },
+    {
+      "name": "inpaint@d0.55",
+      "cfg": 4.5,
+      "scale": 0.0,
+      "strength": 0.55
+    },
+    {
+      "name": "inpaint@d0.8",
+      "cfg": 4.5,
+      "scale": 0.0,
+      "strength": 0.8
+    },
+    {
+      "name": "inpaint@d0.95",
+      "cfg": 4.5,
+      "scale": 0.0,
+      "strength": 0.95
+    }
+  ],
+  "cuda": "12.8",
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

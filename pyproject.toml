@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adcreativeforge"
-version = "0.1.0rc1"
+version = "0.2.0rc1"
 description = "Reproducible experiments for product-conditioned advertising creative"
 requires-python = ">=3.10,<3.14"
 dependencies = ["Pillow==11.3.0"]
@@ -19,9 +19,12 @@ demo = ["gradio==5.49.1"]
 ocr = ["rapidocr-onnxruntime==1.4.4"]
 video = ["imageio[ffmpeg]==2.37.0"]
 test = ["pytest==8.4.1"]
+study = ["numpy>=1.24", "opencv-python>=4.9"]
 
 [project.scripts]
 acf = "adcreativeforge.cli:main"
+acf-study = "adcreativeforge.study:main"
+acf-preference = "adcreativeforge.preference:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,6 @@
+{
+  "completed_step": 96,
+  "training_step_seconds": 50.9780781190002,
+  "wall_seconds_this_invocation": 168.736237334,
+  "checkpoint": "checkpoint-000096/pytorch_lora_weights.safetensors"
+}

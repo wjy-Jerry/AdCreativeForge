@@ -1,7 +1,9 @@
 * text=auto
 *.sh text eol=lf
 *.py text eol=lf
+configs/*.json text eol=lf
 data/processed/** -text
+data/catalog-v02/** -text
 sessions/** -text
 *.safetensors binary
 *.png binary

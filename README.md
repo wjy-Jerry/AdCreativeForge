@@ -1,101 +1,92 @@
 # AdCreativeForge
 
-**Product-conditioned image generation, bilingual advertising copy, and offline creative evaluation on one laptop GPU.**
+**A reproducible research platform for product-preserving e-commerce creative generation.**
 
-AdCreativeForge studies how prompt design, diffusion LoRA and reference-image conditioning change creative quality for unseen e-commerce products. Its pilot uses Amazon Berkeley Objects drinkware, a frozen SKU-group split and matched seeds across eight image-generation arms. The evaluation tracks alignment, product similarity, text artifacts, model judgments, GPU memory and latency. These are offline quality measures. Click-through rates and conversions require a separate online experiment.
+AdCreativeForge uses a four-category ABO catalog, a grouped and perceptually deduplicated holdout, real CUDA LoRA training and a matched comparison of product conditioning methods. It exposes the trade-off between preserving the SKU and changing the background with separately recorded proxies. The original drinkware release remains available with its historical evidence.
 
-[Experiments](docs/EXPERIMENTS.md) · [Technical choices](docs/TECHNICAL_CHOICES.md) · [Data card](docs/DATA_CARD.md) · [Model card](docs/MODEL_CARD.md) · [Independent review](docs/REVIEW_PROTOCOL.md) · [Interview questions](docs/INTERVIEW.md) · [Résumé](docs/RESUME.md)
+[Experiment report](docs/V02_EXPERIMENTS.md) · [Data card](docs/V02_DATA_CARD.md) · [Model card](docs/V02_MODEL_CARD.md) · [Acceptance](docs/V02_ACCEPTANCE.md) · [Shopee-focused résumé](docs/V02_RESUME.md) · [Interview questions](docs/V02_INTERVIEW.md) · [v0.1.0-rc.1](https://github.com/wjy-Jerry/AdCreativeForge/releases/tag/v0.1.0-rc.1)
 
-## Measured pilot
+## Measured on RTX 4060 Laptop
 
 | Result | Observation |
 | --- | --- |
-| SD 1.5 LoRA | 120 optimizer updates with checkpoint recovery on RTX 4060 Laptop. Peak PyTorch reservation was 2,128 MiB. |
-| Paired independent image test | 192 candidates across 12 held-out SKUs. Warm median generation time was 2.68 s. |
-| Reference conditioning | +0.234 DINOv2 and −0.018 CLIP in matched factorial contrasts. |
-| LoRA identity effect | +0.006 DINOv2 with a 95% product-bootstrap interval spanning zero. |
-| Localized Qwen copy | Chinese script in 24/24 Chinese requests. Claim flags in 8/12 baseline texts and 2/12 grounded texts. |
-| SVD XT probe | 14 real image-conditioned frames. Generation took 238.50 s at 4,604 MiB peak PyTorch reservation. |
+| Transfer LoRA | 96 CUDA optimizer updates, 1,998 MiB peak allocator reservation. |
+| Independent image benchmark | 448 test candidates, 1.114 s warm median and 5,126 MiB peak reservation for the shared pipeline stack. |
+| Mask-guided Inpaint | +0.291 alternate-view DINOv2 versus base, with product-bootstrap CI [0.242, 0.340]. |
+| Exact pixel ablation | 0.27% exact foreground pixels before compositing and 100% inside the inferred mask after compositing. |
+| Cross-category LoRA | Phone-case DINOv2 delta +0.144. Held-out chair delta +0.026 with an interval spanning zero. |
+| Best-of-7 | Fixed-feature DINOv2 0.543, learned proxy 0.528, oracle 0.577 across 61 complete SKUs. |
 
-IP-Adapter alone led the predeclared mean ranking score. The independent human review remains pending and the image-stage metrics describe offline proxies. [Raw and paired results](sessions/pilot/metrics/aggregate.json)
+![Paired candidate outputs from all four test categories](sessions/v02/paired-samples.png)
 
-![Paired SD 1.5, LoRA and IP-Adapter results on test SKUs](sessions/pilot/paired-samples.png)
+## Study design
+
+- **240 products across four categories.** The fixed partition contains 144 training, 32 validation and 64 held-out products. The transfer LoRA excludes chair training SKUs.
+- **Controlled image comparison.** Tune IP-Adapter scale/CFG and inpainting strength on validation. Freeze the selected configurations before evaluating base, LoRA, IP-Adapter, Canny ControlNet, foreground paste, mask-guided inpainting and IP-Adapter plus inpainting.
+- **Separate measurements.** Record CLIP, alternate-view DINOv2, local patch correspondence, color, shape, exact-mask pixels, OCR, order-balanced SmolVLM choices, latency and allocator memory. Use product-level resampling for paired intervals.
+- **Study ranking and copy.** Compare fixed and learned ranking at matched candidate budgets. DINO-based preferences remain exploratory. Collect independent visual judgments using the blinded packet and preference importer. Compare local free generation with a finite facts-only copy renderer.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[ABO catalog metadata and views] --> B[Group split and SHA-256 manifest]
-    B --> C[Train images and weak captions]
-    C --> D[Frozen VAE and CLIP encoder]
-    D --> E[CUDA UNet LoRA]
-    E --> F[Diffusers factorial inference]
-    B --> G[Test SKU brief and conditioning view]
-    G --> F
-    G --> Q[Local bilingual Qwen]
-    F --> H[CLIP, DINOv2, OCR and SmolVLM]
-    B --> I[Held-out alternate views]
-    I --> H
-    H --> J[Paired estimates and candidate ranking]
-    H --> K[Blinded review packet]
-    Q --> L[Claim screens and raw copy]
-    J --> M[Local Gradio explorer]
-    L --> M
+    A[ABO catalog and source digests] --> B[Grouped split and perceptual dedupe]
+    B --> C[Three-class GPU LoRA]
+    B --> D[Validation refs and masks]
+    D --> E[Scale / CFG / denoising grid]
+    E --> F[Frozen validation selection]
+    B --> G[64 unseen SKU briefs]
+    C --> H[Seven paired generation arms]
+    F --> H
+    G --> H
+    G --> I[Bilingual Qwen copy]
+    H --> J[Global and local image scoring]
+    J --> K[Per-category estimates and Best-of-N]
+    J --> L[Blinded external review]
+    H --> M[Open model and temporal probes]
+    K --> N[Local Gradio results explorer]
+    I --> N
 ```
 
-## Reproduce locally
+## Reproduce the main experiment
 
-Use WSL2 on a CUDA-capable system. The reference path targets Ubuntu, Python 3.12 and an NVIDIA laptop GPU. Download upstream snapshots on a connection with sufficient disk space and bandwidth. Model revisions and required files are locked in [configs/models.json](configs/models.json).
+Use WSL2 with a CUDA-capable GPU. The measured training uses the CUDA 12.1 environment in [requirements/train-cu121.txt](requirements/train-cu121.txt). Benchmark inference and scoring use PyTorch 2.7.1 CUDA 12.8, Diffusers 0.35.2 and Transformers 4.56.2.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
 python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -e '.[models,ocr,test]'
-python -c 'import torch; print(torch.__version__, torch.cuda.get_device_name()); assert torch.cuda.is_available()'
+python -m pip install -e '.[models,study,ocr,test]'
 python scripts/fetch_models.py "$PWD/.cache/models"
+python scripts/fetch_models.py "$PWD/.cache/models" --lock configs/v02-models.json --only control
 python -m pytest -q
+ACF_MODELS="$PWD/.cache/models" bash scripts/reproduce_v02.sh
 ```
 
-The attributed processed pilot is under `data/processed`. Rebuild from the two official source archives with the release recipe below. Data provenance includes both input SHA-256 digests.
+Set `ACF_TRAIN_PYTHON` to the Python executable in the CUDA 12.1 training environment to match the recorded LoRA run. The modern Python environment handles the image comparison and evaluators.
+
+Use the retained catalog for exact input bytes. Build a new copy from the same source archives with the build command. The original detector fingerprints were computed in WSL with Pillow 13.0. Use `--strict-pixels` in that environment to recompute them, or use hash verification of the retained manifest and images on another platform.
 
 ```bash
-acf prepare --cache data/raw --output runs/rebuilt-data --train 36 --val 8 --test 12 --seed 173
-ACF_MODELS="$PWD/.cache/models" bash scripts/pilot.sh
+python -m adcreativeforge.catalog --verify --output data/catalog-v02 \
+  --historical data/processed/manifest.jsonl
+python -m adcreativeforge.catalog --output runs/rebuilt-v02 --cache data/raw \
+  --historical data/processed/manifest.jsonl
 ```
 
-The pilot writes separate directories for training, image candidates, metrics, copy and review. It saves a step-four checkpoint, resumes to step 120 and uses that fixed endpoint for image evaluation. The factorial labels are `p` for engineered prompt, `l` for LoRA and `i` for reference conditioning. A zero disables the respective factor. Compare `p0l0i0` to the other arms and inspect each metric. The inference path uses the same resolution, steps, seed and safety checker across arms.
+The reproduction script writes a fresh run directory. It leaves the recorded evidence and the historical v0.1 directories intact. Optional model downloads are separate. Use the model cards to review terms before downloading and using each checkpoint.
 
-To match the retained training stack, install `torch==2.1.2` and `torchvision==0.16.2` from the CUDA 12.1 PyTorch index in a separate Python 3.10 environment, then install [requirements/train-cu121.txt](requirements/train-cu121.txt) and the local package using `python -m pip install -e . --no-deps`. Use the same manifest and configuration with `acf train --until 2`, followed by `--until 4 --resume` and `--resume`. The modern environment handles benchmark generation and evaluators.
+For the Japanese license-limited research study, install [requirements/v02-posttrain.txt](requirements/v02-posttrain.txt) in a separate CUDA environment. Check out [PostTrainLab at the frozen revision](https://github.com/wjy-Jerry/PostTrainLab/tree/1f9be1be697fca05872b5834f0a3f4e541eff040), then use the pinned `ads` snapshot and `scripts/posttrain_adparaphrase.py`. Keep `--scratch` outside shared evidence so it can contain the language data and local adapters.
 
-To generate a smaller benchmark, call `acf benchmark --help` for split, arm and product limits. `acf evaluate` checks candidate digests, records scores and ranks, and produces paired bootstrap intervals using the product as the resampling unit.
-
-Use the `p0l0i1` arm for the pilot's identity-first setting. `acf optimize` selects among a bounded set of candidates using CLIP, alternate-view DINOv2 and an OCR penalty. It accepts a LoRA adapter as an experimental option. `acf copy-one` accepts a custom product category, color, market, audience, style and output language.
-
-## Explore results
+## Browse retained results
 
 ```bash
 python -m pip install -e '.[demo]'
-acf demo --benchmark runs/pilot/benchmark --metrics runs/pilot/metrics \
-  --manifest data/processed/manifest.jsonl --copy runs/pilot/copy/copy.jsonl
+acf demo --benchmark sessions/v02/test --metrics sessions/v02/test \
+  --manifest data/catalog-v02/manifest.jsonl --copy sessions/v02/copy/copy.jsonl
 ```
 
-The Gradio explorer runs on loopback and displays the retained candidates and copy. Use the CLI for actual model execution. The implementation has no API-key dependency for public local artifacts.
+The explorer serves local retained candidates on loopback. See the experiment report for quantitative results, exceptions and exact evidence paths.
 
-To open the recorded candidate, pass `sessions/pilot/benchmark`, `sessions/pilot/metrics` and `sessions/pilot/copy-localized/copy.jsonl` to the same command.
+## Rights and scope
 
-## Reproduce the video probe
+Project code uses MIT. Catalog data uses ABO's CC BY 4.0 terms. Weights follow the source model terms. Japanese preference post-training is a research-only experiment on the CC BY-NC-SA AdParaphrase-v2.0 partition. The code and evidence omit its raw text and derived weights. Offline proxies describe image and copy properties. Business performance requires a separately randomized online study.
 
-```bash
-python -m pip install -e '.[video]'
-python scripts/fetch_models.py "$PWD/.cache/models" --only svd
-acf video --source data/processed/images/61izEZdhlaL.png \
-  --output runs/pilot/video --model "$PWD/.cache/models/svd" \
-  --dino "$PWD/.cache/models/dino" --seed 503
-```
-
-[Recorded clip](sessions/pilot/video/sample.mp4) · [Measurements](sessions/pilot/video/measurement.json)
-
-## Licenses
-
-The implementation uses MIT. Catalog data and images carry ABO's CC BY 4.0 terms with credits to Amazon.com. Upstream models and the derived diffusion LoRA follow their respective model licenses. See the [data card](docs/DATA_CARD.md) and [model card](docs/MODEL_CARD.md).

@@ -1,0 +1,184 @@
+{
+  "tag": "v0.1.0-rc.1",
+  "commit": "92c41b6687d02c7904ebb871006ae803d7e7a43d",
+  "products": {
+    "train": 36,
+    "val": 8,
+    "test": 12
+  },
+  "categories": [
+    "drinking cup"
+  ],
+  "verified_catalog_images": 112,
+  "verified_image_candidates": 192,
+  "cross_split_perceptual_suspects": [
+    {
+      "sku_a": "B0896KVCJY",
+      "sku_b": "B086K7FZTG",
+      "split_a": "train",
+      "split_b": "val",
+      "view_a": "images/21rr76qF9BL.png",
+      "view_b": "images/21CPfmizDoL.png"
+    },
+    {
+      "sku_a": "B0896KZDFX",
+      "sku_b": "B086K7FZTG",
+      "split_a": "train",
+      "split_b": "val",
+      "view_a": "images/21jllvmap4L.png",
+      "view_b": "images/21CPfmizDoL.png"
+    },
+    {
+      "sku_a": "B0896L76B3",
+      "sku_b": "B0896LJNL7",
+      "split_a": "train",
+      "split_b": "val",
+      "view_a": "images/21pstdUWhSL.png",
+      "view_b": "images/21-XBw3M-UL.png"
+    },
+    {
+      "sku_a": "B0896KZDFX",
+      "sku_b": "B0896LJNL7",
+      "split_a": "train",
+      "split_b": "val",
+      "view_a": "images/21jllvmap4L.png",
+      "view_b": "images/21-XBw3M-UL.png"
+    },
+    {
+      "sku_a": "B086XGJ42K",
+      "sku_b": "B086XG2FGW",
+      "split_a": "train",
+      "split_b": "val",
+      "view_a": "images/41V4yPlUFmL.png",
+      "view_b": "images/41yA0xsgvoL.png"
+    },
+    {
+      "sku_a": "B086XGG17S",
+      "sku_b": "B086XG2FGW",
+      "split_a": "train",
+      "split_b": "val",
+      "view_a": "images/41258EY1euL.png",
+      "view_b": "images/41yA0xsgvoL.png"
+    },
+    {
+      "sku_a": "B0898B96KM",
+      "sku_b": "B073761KD4",
+      "split_a": "train",
+      "split_b": "val",
+      "view_a": "images/21MNw6sUuPL.png",
+      "view_b": "images/316LnG9NULL.png"
+    },
+    {
+      "sku_a": "B08C1FC25L",
+      "sku_b": "B0896LJNLH",
+      "split_a": "train",
+      "split_b": "test",
+      "view_a": "images/21Gnwt914nL.png",
+      "view_b": "images/21xD1NzxObL.png"
+    },
+    {
+      "sku_a": "B086K79Z3V",
+      "sku_b": "B0896KZBRJ",
+      "split_a": "train",
+      "split_b": "test",
+      "view_a": "images/2170EDXpUPL.png",
+      "view_b": "images/21Yje9NNwcL.png"
+    },
+    {
+      "sku_a": "B086K6HFY6",
+      "sku_b": "B0896KZBRJ",
+      "split_a": "train",
+      "split_b": "test",
+      "view_a": "images/21Tk4NqP04L.png",
+      "view_b": "images/21Yje9NNwcL.png"
+    },
+    {
+      "sku_a": "B086XGJ42K",
+      "sku_b": "B086XGFCXK",
+      "split_a": "train",
+      "split_b": "test",
+      "view_a": "images/41V4yPlUFmL.png",
+      "view_b": "images/41BSkJHS77L.png"
+    },
+    {
+      "sku_a": "B086XGG17S",
+      "sku_b": "B086XGFCXK",
+      "split_a": "train",
+      "split_b": "test",
+      "view_a": "images/41258EY1euL.png",
+      "view_b": "images/41BSkJHS77L.png"
+    },
+    {
+      "sku_a": "B086XG2FGW",
+      "sku_b": "B086XGFCXK",
+      "split_a": "val",
+      "split_b": "test",
+      "view_a": "images/41yA0xsgvoL.png",
+      "view_b": "images/41BSkJHS77L.png"
+    },
+    {
+      "sku_a": "B086XGJ42K",
+      "sku_b": "B086XGZ6PL",
+      "split_a": "train",
+      "split_b": "test",
+      "view_a": "images/41V4yPlUFmL.png",
+      "view_b": "images/41wTK4PGqZL.png"
+    },
+    {
+      "sku_a": "B086XGG17S",
+      "sku_b": "B086XGZ6PL",
+      "split_a": "train",
+      "split_b": "test",
+      "view_a": "images/41258EY1euL.png",
+      "view_b": "images/41wTK4PGqZL.png"
+    },
+    {
+      "sku_a": "B086XG2FGW",
+      "sku_b": "B086XGZ6PL",
+      "split_a": "val",
+      "split_b": "test",
+      "view_a": "images/41yA0xsgvoL.png",
+      "view_b": "images/41wTK4PGqZL.png"
+    },
+    {
+      "sku_a": "B086K7FDHL",
+      "sku_b": "B0896K5YXR",
+      "split_a": "train",
+      "split_b": "test",
+      "view_a": "images/21nF7f2JYaL.png",
+      "view_b": "images/21MixubwwcL.png"
+    }
+  ],
+  "optimizer_updates": 120,
+  "safety_flags": 3,
+  "composition_yes": 2,
+  "factorial_reference_effect": {
+    "clip": {
+      "delta": -0.018428742264707882,
+      "products": 12,
+      "paired_product_bootstrap_95": [
+        -0.026243000912169617,
+        -0.010127951701482138
+      ]
+    },
+    "dino": {
+      "delta": 0.23444048373494297,
+      "products": 12,
+      "paired_product_bootstrap_95": [
+        0.16020083016095063,
+        0.3051616857604434
+      ]
+    },
+    "score": {
+      "delta": 0.06775979398419925,
+      "products": 12,
+      "paired_product_bootstrap_95": [
+        0.0433791206635457,
+        0.09216287244926206
+      ]
+    }
+  },
+  "localized_chinese_script_pass": 24,
+  "video_frames": 14,
+  "video_checksum_verified": true
+}

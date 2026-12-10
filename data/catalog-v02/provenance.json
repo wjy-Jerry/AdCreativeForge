@@ -1,0 +1,31 @@
+{
+  "seed": 2718,
+  "per_category": {
+    "train": 36,
+    "val": 8,
+    "test": 16
+  },
+  "categories": {
+    "SHOES": "shoe",
+    "CELLULAR_PHONE_CASE": "phone case",
+    "HANDBAG": "handbag",
+    "CHAIR": "chair"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "historical_manifest_sha256": "bc93bb2a2f783c996a3a0a96109ee9b1ecc36db17ba25985bb94bc8097ee62c7",
+  "listings": {
+    "url": "https://amazon-berkeley-objects.s3.amazonaws.com/archives/abo-listings.tar",
+    "sha256": "b7f7ceacb328fa5ab6e143b88e1f948443a877cfc95b67ff09c8ebabd50644e3"
+  },
+  "images_metadata": {
+    "url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/metadata/images.csv.gz",
+    "sha256": "915263ef354d7a5d3503e899e610082f510c0011cccd5b4dc4f4c5efa86ef539"
+  },
+  "dhash_hamming_threshold": 4,
+  "rejections": {
+    "CELLULAR_PHONE_CASE/alternate duplicate": 2,
+    "CELLULAR_PHONE_CASE/primary duplicate": 9,
+    "CHAIR/primary duplicate": 3,
+    "SHOES/primary duplicate": 3
+  }
+}

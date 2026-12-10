@@ -10,6 +10,8 @@ def create_demo(benchmark, metrics, manifest, copy_path=None):
 
     benchmark, metrics, manifest = map(Path, (benchmark, metrics, manifest))
     scores = read_rows(metrics / "scores.jsonl")
+    v02 = bool(scores and "arm" in scores[0])
+    score_field = "selection_score" if v02 else "score"
     products = {r["product_id"]: r for r in read_rows(manifest)}
     copies = read_rows(copy_path) if copy_path else []
     ids = sorted({r["product_id"] for r in scores})
@@ -19,17 +21,18 @@ def create_demo(benchmark, metrics, manifest, copy_path=None):
     def show(product_id):
         product = products[product_id]
         rows = sorted(
-            (r for r in scores if r["product_id"] == product_id and r["score"] is not None),
-            key=lambda row: -row["score"],
+            (r for r in scores if r["product_id"] == product_id and r[score_field] is not None),
+            key=lambda row: -row[score_field],
         )
         gallery = []
         for row in rows:
             with Image.open(benchmark / row["image"]) as image:
-                gallery.append((image.convert("RGB"), f"{row['method']}  {row['score']:.3f}"))
+                method = row["arm"]["name"] if v02 else row["method"]
+                gallery.append((image.convert("RGB"), f"{method}  {row[score_field]:.3f}"))
         with Image.open(manifest.parent / product["views"][0]["path"]) as image:
             source = image.convert("RGB")
         copy = "\n\n".join(
-            f"{r['language']} · {'grounded' if r['grounded'] else 'baseline'}\n{r['copy']}"
+            f"{r['language']} · {r.get('mode') or ('grounded' if r.get('grounded') else 'baseline')}\n{r['copy']}"
             for r in copies if r["product_id"] == product_id
         )
         return source, gallery, copy

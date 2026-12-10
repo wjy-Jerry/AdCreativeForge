@@ -1,0 +1,16 @@
+{
+  "config": {
+    "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "seed": 211,
+    "resolution": 256,
+    "rank": 4,
+    "learning_rate": 0.0001,
+    "accumulation": 2,
+    "steps": 96,
+    "checkpoint_every": 24,
+    "gradient_checkpointing": true,
+    "validation_images": 12
+  },
+  "manifest_sha256": "fce791400107fdd336c477b56b3c7ee09eb00214ee53781fc9a08a5bd41e25a9"
+}

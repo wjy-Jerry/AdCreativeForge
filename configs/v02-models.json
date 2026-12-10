@@ -1,0 +1,153 @@
+{
+  "control": {
+    "id": "lllyasviel/control_v11p_sd15_canny",
+    "revision": "115a470d547982438f70198e353a921996e2e819",
+    "directory": "v02-models/control",
+    "default": true,
+    "files": [
+      "config.json",
+      "diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "sdxl": {
+    "id": "stabilityai/sdxl-turbo",
+    "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+    "directory": "v02-models/sdxl",
+    "default": false,
+    "files": [
+      "LICENSE.md",
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.fp16.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.fp16.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors",
+      "vae_decoder/config.json",
+      "vae_encoder/config.json"
+    ]
+  },
+  "sana": {
+    "id": "Efficient-Large-Model/Sana_600M_512px_diffusers",
+    "revision": "83d7a190bfd1fd070570a793d2dab5c7a3231b9d",
+    "directory": "v02-models/sana",
+    "default": false,
+    "files": [
+      "LICENSE",
+      "README.md",
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.fp16-00001-of-00002.safetensors",
+      "text_encoder/model.fp16-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.fp16.json",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "flux_alt": {
+    "id": "SiliconNetwork/FLUX.1-schnell-4bit",
+    "revision": "d058086f2a8b7edbfa149b0df708563e8c8a6e33",
+    "directory": "v02-models/flux_alt",
+    "default": false,
+    "files": [
+      "README.md",
+      "text_encoder/0.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "text_encoder_2/0.safetensors",
+      "text_encoder_2/1.safetensors",
+      "text_encoder_2/model.safetensors.index.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer_2/tokenizer.json",
+      "tokenizer_2/tokenizer_config.json",
+      "transformer/0.safetensors",
+      "transformer/1.safetensors",
+      "transformer/2.safetensors",
+      "transformer/3.safetensors",
+      "transformer/model.safetensors.index.json",
+      "vae/0.safetensors",
+      "vae/model.safetensors.index.json"
+    ]
+  },
+  "klein": {
+    "id": "black-forest-labs/FLUX.2-klein-4B",
+    "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+    "directory": "v02-models/klein",
+    "default": false,
+    "files": [
+      "LICENSE.md",
+      "README.md",
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/generation_config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "motion": {
+    "id": "guoyww/animatediff-motion-adapter-v1-5-3",
+    "revision": "2e8139b1d1269fd8a21deb96ad19455e187692eb",
+    "directory": "v02-models/motion",
+    "default": false,
+    "files": [
+      "README.md",
+      "config.json",
+      "diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "sparse": {
+    "id": "guoyww/animatediff-sparsectrl-rgb",
+    "revision": "b8003d681d813c095e459b9141122894daff2d13",
+    "directory": "v02-models/sparse",
+    "default": false,
+    "files": [
+      "README.md",
+      "config.json",
+      "diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "ads": {
+    "id": "cyberagent/AdParaphrase-v2.0",
+    "revision": "354efd4ee212a1a6a48661338bda13dfe4e0bf84",
+    "directory": "v02-models/ads",
+    "default": false,
+    "files": [
+      "README.md",
+      "pt/test-00000-of-00001.parquet",
+      "pt/train-00000-of-00001.parquet",
+      "pt/valid-00000-of-00001.parquet"
+    ],
+    "repo_type": "dataset"
+  }
+}
