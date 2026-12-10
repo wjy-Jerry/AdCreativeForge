@@ -1,0 +1,14 @@
+{
+  "generations": 4,
+  "objectives": [
+    "reference_dino",
+    "clip",
+    "background",
+    "local_texture",
+    "shape_patch_iou"
+  ],
+  "frontier": [
+    "B082VLWBGD-shared-0",
+    "B082VLWBGD-best_of_n-2"
+  ]
+}

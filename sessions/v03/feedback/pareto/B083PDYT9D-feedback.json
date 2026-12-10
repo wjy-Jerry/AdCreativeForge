@@ -1,0 +1,14 @@
+{
+  "generations": 4,
+  "objectives": [
+    "reference_dino",
+    "clip",
+    "background",
+    "local_texture",
+    "shape_patch_iou"
+  ],
+  "frontier": [
+    "B083PDYT9D-feedback-2",
+    "B083PDYT9D-feedback-3"
+  ]
+}

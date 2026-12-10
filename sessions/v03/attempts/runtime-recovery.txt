@@ -3,3 +3,5 @@ SVD validation completed nine cells for SKU B07WF8WV44 before the process exited
 The first ImageRewardDB trainer launch reached the output setup after verifying 180 train, 48 validation and 72 test prompt groups. It exited before training because the restaged WSL cache lacked clip/revision.txt. The retry stages the original pinned CLIP snapshot in that cache.
 
 The first Sana flow-training invocation completed 48 r4 updates and validation MSE 0.9069. It exited at r8 before updating that arm with PEFT's "No modules were targeted for adaptation" error. Removing the r4 adapter left wrapper modules in place. The repaired experiment records target module names before adding any adapter.
+
+The second Sana invocation completed all six training arms and wrote the validation lock. Held-out evaluation stopped at Diffusers' offline weight-name lookup. The evaluation-only entry point restores the locked weights directly into PEFT, checks every tensor and restores the training-time rank and alpha before evaluating. It does not refit or reselect the adapter.

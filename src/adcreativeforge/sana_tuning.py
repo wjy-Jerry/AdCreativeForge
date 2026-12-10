@@ -12,7 +12,7 @@ from torch.nn import functional as F
 
 from .alignment_protocol import examples
 from .data import letterbox
-from .io import append_row, digest, write_json
+from .io import append_row, digest, read_rows, write_json
 from .metrics import EmbeddingMetrics, bootstrap
 from .model_probes import stats
 from .study import briefing
@@ -122,18 +122,54 @@ def train_config(pipe, name, settings, targets, rows, train_features, val_featur
     return record
 
 
+def restore_adapter(transformer, output, winner):
+    from peft import LoraConfig, get_peft_model_state_dict, set_peft_model_state_dict
+    from safetensors.torch import load_file
+
+    path = output / winner
+    record = json.loads((path / "training.json").read_text(encoding="utf-8"))
+    weights = path / "pytorch_lora_weights.safetensors"
+    if digest(weights) != record["weight_sha256"]:
+        raise ValueError("The selected adapter file differs from its training record")
+    rank = record["settings"]["rank"]
+    name = "heldout"
+    transformer.add_adapter(LoraConfig(r=rank, lora_alpha=2 * rank, target_modules=record["target_modules"]), name)
+    transformer.set_adapters(name)
+    for parameter in transformer.parameters():
+        if parameter.requires_grad:
+            parameter.data = parameter.data.float()
+    packed = load_file(weights)
+    expected = {key.removeprefix("transformer."): value for key, value in packed.items() if key.startswith("transformer.")}
+    if not expected or len(expected) != len(packed):
+        raise ValueError("Expected transformer-only LoRA tensors")
+    status = set_peft_model_state_dict(transformer, expected, adapter_name=name)
+    restored = get_peft_model_state_dict(transformer, adapter_name=name)
+    if status.unexpected_keys or restored.keys() != expected.keys() or not all(
+        torch.equal(value.cpu(), expected[key]) for key, value in restored.items()
+    ):
+        raise ValueError("The restored LoRA tensors differ from the training checkpoint")
+
+
 @torch.no_grad()
-def sample(pipe, args, config, test, training_winner):
+def sample(pipe, args, config, test):
     engine = EmbeddingMetrics(args.models / "clip", args.models / "dino")
     pipe.set_progress_bar_config(disable=True)
     pipe.enable_model_cpu_offload()
-    rows = []
+    log = args.output / "generated.jsonl"
+    rows = read_rows(log) if log.is_file() else []
+    done = {(row["method"], row["sku"]): row for row in rows}
     for method in ("base", "adapted"):
-        if method == "adapted":
-            pipe.load_lora_weights(args.output / training_winner, adapter_name="test_adapter")
+        if method == "base":
+            pipe.transformer.disable_adapters()
+        else:
+            pipe.transformer.enable_adapters()
         for data in test:
             target = args.output / "generated" / method / f"{data['product_id']}.png"
             target.parent.mkdir(parents=True, exist_ok=True)
+            if (method, data["product_id"]) in done:
+                if digest(target) != done[method, data["product_id"]]["sha256"]:
+                    raise ValueError("Previously generated Sana sample failed hash verification")
+                continue
             prompt = briefing(data["facts"])
             with Image.open(args.manifest.parent / data["views"][1]["path"]) as alt:
                 reference = engine.identity(alt)
@@ -149,8 +185,9 @@ def sample(pipe, args, config, test, training_winner):
             result.save(target)
             record.update(engine.compute(result, prompt, reference), sha256=digest(target),
                           constant=all(a == b for a, b in result.getextrema()))
-            append_row(args.output / "generated.jsonl", record)
+            append_row(log, record)
             rows.append(record)
+            print(method, data["product_id"], round(record["dino"], 4), flush=True)
     by_sku = {r["sku"]: r for r in rows if r["method"] == "base"}
     effects = {}
     for key in ("dino", "clip", "seconds"):
@@ -165,6 +202,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     for name in ("config", "manifest", "models", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--evaluate-existing", action="store_true", help="Evaluate the already locked adapter without fitting")
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8"))
     path = args.models / "v02-models/sana"
@@ -172,40 +210,47 @@ def main():
             digest(args.manifest) != config["manifest_sha256"]):
         raise ValueError("Sana model or dataset differs from the frozen study")
     groups = examples(args.manifest)
-    args.output.mkdir(parents=True, exist_ok=False)
+    if not args.evaluate_existing:
+        args.output.mkdir(parents=True, exist_ok=False)
     pipe = SanaPipeline.from_pretrained(path, variant="fp16", torch_dtype=torch.bfloat16, local_files_only=True)
     scheduler = FlowMatchEulerDiscreteScheduler(shift=config["flow_shift"])
-    training = subset(groups["train"], config["baseline_arm"]["per_category"], config["seed"])
-    validation = subset(groups["val"], config["validation_examples_per_category"], config["seed"])
-    train_features, val_features = [features(pipe, rows, args.manifest, config) for rows in (training, validation)]
-    pipe.transformer.cuda().requires_grad_(False).eval()
-    layouts = {kind: target_modules(pipe.transformer, kind) for kind in ("attention", "cross")}
-    if not all(layouts.values()):
-        raise ValueError("Sana attention layout did not match the configured adapter targets")
-    base = validate(pipe.transformer, val_features, scheduler, config["seed"] + 100, config["batch_size"])
-    studies = {}
-    for name, changes in config["arms"].items():
-        settings = {**config["baseline_arm"], **changes}
-        studies[name] = train_config(pipe, name, settings, layouts[settings["targets"]], training, train_features,
-                                     val_features, scheduler, config, args.output)
-    winner = min(studies, key=lambda name: studies[name]["validation_mse"])
-    write_json(args.output / "lock.json", {"config_sha256": digest(args.config), "gpu": torch.cuda.get_device_name(),
-        "winner": winner, "winner_sha256": studies[winner]["weight_sha256"], "base_validation_mse": statistics.mean(base),
-        "validation_skus": [row["product_id"] for row in validation], "validation_losses": base,
-        "arm_validation_mse": {name: r["validation_mse"] for name, r in studies.items()}})
+    pipe.transformer.requires_grad_(False).eval()
+    if not args.evaluate_existing:
+        training = subset(groups["train"], config["baseline_arm"]["per_category"], config["seed"])
+        validation = subset(groups["val"], config["validation_examples_per_category"], config["seed"])
+        train_features, val_features = [features(pipe, rows, args.manifest, config) for rows in (training, validation)]
+        pipe.transformer.cuda()
+        layouts = {kind: target_modules(pipe.transformer, kind) for kind in ("attention", "cross")}
+        if not all(layouts.values()):
+            raise ValueError("Sana attention layout did not match the configured adapter targets")
+        base = validate(pipe.transformer, val_features, scheduler, config["seed"] + 100, config["batch_size"])
+        studies = {}
+        for name, changes in config["arms"].items():
+            settings = {**config["baseline_arm"], **changes}
+            studies[name] = train_config(pipe, name, settings, layouts[settings["targets"]], training, train_features,
+                                         val_features, scheduler, config, args.output)
+        winner = min(studies, key=lambda name: studies[name]["validation_mse"])
+        write_json(args.output / "lock.json", {"config_sha256": digest(args.config), "gpu": torch.cuda.get_device_name(),
+            "winner": winner, "winner_sha256": studies[winner]["weight_sha256"], "base_validation_mse": statistics.mean(base),
+            "validation_skus": [row["product_id"] for row in validation], "validation_losses": base,
+            "arm_validation_mse": {name: r["validation_mse"] for name, r in studies.items()}})
+    lock = json.loads((args.output / "lock.json").read_text(encoding="utf-8"))
+    winner = lock["winner"]
+    if (lock["config_sha256"] != digest(args.config) or winner not in config["arms"] or
+            lock["winner_sha256"] != digest(args.output / winner / "pytorch_lora_weights.safetensors")):
+        raise ValueError("Existing checkpoint selection differs from the validation lock")
     test = subset(groups["test"], config["test_examples_per_category"], config["seed"])
     pipe.transformer.cpu()
     test_features = features(pipe, test, args.manifest, config)
     pipe.transformer.cuda()
     losses = {"base": validate(pipe.transformer, test_features, scheduler, config["seed"] + 200, config["batch_size"])}
-    pipe.load_lora_weights(args.output / winner, adapter_name="heldout")
+    restore_adapter(pipe.transformer, args.output, winner)
     losses["adapted"] = validate(pipe.transformer, test_features, scheduler, config["seed"] + 200, config["batch_size"])
-    pipe.transformer.delete_adapters("heldout")
     pipe.transformer.cpu()
     paired = [b-a for a, b in zip(losses["base"], losses["adapted"])]
     write_json(args.output / "heldout-loss.json", {"skus": [row["product_id"] for row in test], **losses,
         "paired_delta": statistics.mean(paired), "ci95": bootstrap(paired, 21142, 2000)})
-    sample(pipe, args, config, test, winner)
+    sample(pipe, args, config, test)
 
 
 if __name__ == "__main__":

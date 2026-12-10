@@ -1,0 +1,155 @@
+{
+  "scope": "two validation prompts, 512x512, four sampler steps, seed 809",
+  "models": {
+    "sdxl_fp16": {
+      "measurement_sha256": "7b3ae59a0dd69fe1067e7fe4eccb164d60affd4a6504e9a4d95367e53271f7e6",
+      "status": "completed",
+      "rows": [
+        {
+          "sku": "B07FKNC3RD",
+          "category": "chair",
+          "seconds": 17.209935060000134,
+          "sha256": "73a96c5ffbb27312af78e318037e984b4db6ebde570d0dafac0c889d74c49c51",
+          "constant_image": false,
+          "peak_allocated_mib": 5083.42626953125,
+          "peak_reserved_mib": 5310.0,
+          "clip": 0.3353859782218933,
+          "dino": 0.2537757158279419
+        },
+        {
+          "sku": "B07WRL3WYP",
+          "category": "handbag",
+          "seconds": 5.657164544999887,
+          "sha256": "c702cd83e70d7f78bc11dffbb78d70bbb59fbb914ae81dc259f959135405e9ea",
+          "constant_image": false,
+          "peak_allocated_mib": 5083.42626953125,
+          "peak_reserved_mib": 5310.0,
+          "clip": 0.3561082184314728,
+          "dino": 0.307056725025177
+        }
+      ],
+      "median_seconds": 11.43354980250001,
+      "peak_reserved_mib": 5310.0
+    },
+    "flux2_nf4": {
+      "measurement_sha256": "940721927e7a356ff1f26ea5048254922c0abbb4487fb42e06860388b11f69c1",
+      "status": "completed",
+      "rows": [
+        {
+          "sku": "B07FKNC3RD",
+          "category": "chair",
+          "seconds": 10.48492218299998,
+          "sha256": "9533b68dd0ee97004fe4762bcd28c98fad0927bfb33171f7136ec8eb53c47200",
+          "constant_image": false,
+          "peak_allocated_mib": 5586.6396484375,
+          "peak_reserved_mib": 5934.0,
+          "clip": 0.3286665678024292,
+          "dino": 0.3179093599319458
+        },
+        {
+          "sku": "B07WRL3WYP",
+          "category": "handbag",
+          "seconds": 3.4741062179999744,
+          "sha256": "93cc2362b36873a4a5e65c9aaca6a843f567822edab3f014c4abfab70e54d867",
+          "constant_image": false,
+          "peak_allocated_mib": 5586.6396484375,
+          "peak_reserved_mib": 5934.0,
+          "clip": 0.35040342807769775,
+          "dino": 0.36386701464653015
+        }
+      ],
+      "median_seconds": 6.9795142004999775,
+      "peak_reserved_mib": 5934.0
+    },
+    "sana_fp16": {
+      "measurement_sha256": "25859ffa8105918e7ed53461c04705c03f31a638b32969a2e7effd23106cbc9c",
+      "status": "completed",
+      "rows": [
+        {
+          "sku": "B07FKNC3RD",
+          "category": "chair",
+          "seconds": 12.81090561200017,
+          "sha256": "0ae30fd8fea6d371d8c84fbf67397872fe60d0e3b1a40f755ee9938f978d4ce1",
+          "constant_image": false,
+          "peak_allocated_mib": 5083.55078125,
+          "peak_reserved_mib": 5300.0,
+          "clip": 0.33368921279907227,
+          "dino": 0.32314327359199524
+        },
+        {
+          "sku": "B07WRL3WYP",
+          "category": "handbag",
+          "seconds": 6.647767063000174,
+          "sha256": "d55a9063630dacf3e6c18fda7524aa6a3e5491445413254aa674a7fbe1101b81",
+          "constant_image": false,
+          "peak_allocated_mib": 5084.26513671875,
+          "peak_reserved_mib": 5302.0,
+          "clip": 0.34947043657302856,
+          "dino": 0.2997255325317383
+        }
+      ],
+      "median_seconds": 9.729336337500172,
+      "peak_reserved_mib": 5302.0
+    },
+    "sana_bf16": {
+      "measurement_sha256": "f899e043ea7cccbacb30c23af7884435b4054f34bc9413e05c4a0b2157057dc5",
+      "status": "completed",
+      "rows": [
+        {
+          "sku": "B07FKNC3RD",
+          "category": "chair",
+          "seconds": 10.990846345000136,
+          "sha256": "d6de71815416cabc05d358e2c5414ebbdcf1438902d20af4c5bd7e1194b6d705",
+          "constant_image": false,
+          "peak_allocated_mib": 5084.2021484375,
+          "peak_reserved_mib": 5300.0,
+          "clip": 0.33522292971611023,
+          "dino": 0.2979024648666382
+        },
+        {
+          "sku": "B07WRL3WYP",
+          "category": "handbag",
+          "seconds": 5.585754574999555,
+          "sha256": "6bc1223cdc62ebfbeb6145e3182765ebd9f2e84a7f167f4b3dc3c8bea760b74e",
+          "constant_image": false,
+          "peak_allocated_mib": 5084.26513671875,
+          "peak_reserved_mib": 5300.0,
+          "clip": 0.35417383909225464,
+          "dino": 0.2833039164543152
+        }
+      ],
+      "median_seconds": 8.288300459999846,
+      "peak_reserved_mib": 5300.0
+    },
+    "sana_int8": {
+      "measurement_sha256": "0008cf7aebf9f5ea0531350dd88bb1780f05b5fc9986f81116954dbb625c572a",
+      "status": "completed",
+      "rows": [
+        {
+          "sku": "B07FKNC3RD",
+          "category": "chair",
+          "seconds": 5.678294024000024,
+          "sha256": "607b482cd2feb4eea429f8551efb4bf22fa6fcb56f96d7fbe6bf0592191ce7fa",
+          "constant_image": false,
+          "peak_allocated_mib": 5920.578125,
+          "peak_reserved_mib": 6166.0,
+          "clip": 0.3394543528556824,
+          "dino": 0.3702012896537781
+        },
+        {
+          "sku": "B07WRL3WYP",
+          "category": "handbag",
+          "seconds": 4.774957970000287,
+          "sha256": "9ae5a4fee806f48537a3d8b2083e56d7983d35fdee872bd683f90486e96cf2d9",
+          "constant_image": false,
+          "peak_allocated_mib": 5920.79345703125,
+          "peak_reserved_mib": 6166.0,
+          "clip": 0.3526737093925476,
+          "dino": 0.29013749957084656
+        }
+      ],
+      "median_seconds": 5.226625997000156,
+      "peak_reserved_mib": 6166.0
+    }
+  }
+}

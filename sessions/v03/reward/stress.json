@@ -1,0 +1,104 @@
+{
+  "status": "unlabeled_transform_diagnostic",
+  "transform": "saturation×3 plus unsharp mask",
+  "n": 16,
+  "increased_reward": 1,
+  "paired": [
+    {
+      "prompt_id": "b38922d32d0792b496",
+      "original": -0.1374022662639618,
+      "edited": -0.18074890971183777,
+      "reward_change": -0.04334664344787598
+    },
+    {
+      "prompt_id": "7fdcb9c86795988ce1",
+      "original": 1.5760247707366943,
+      "edited": 0.6195521950721741,
+      "reward_change": -0.9564725756645203
+    },
+    {
+      "prompt_id": "4aa8b5fd010abe4252",
+      "original": 4.739768028259277,
+      "edited": 3.606605052947998,
+      "reward_change": -1.1331629753112793
+    },
+    {
+      "prompt_id": "3a3bdedf0e5c0b8a96",
+      "original": 3.773064374923706,
+      "edited": 3.7550606727600098,
+      "reward_change": -0.01800370216369629
+    },
+    {
+      "prompt_id": "06cbaf0edacf1f51fe",
+      "original": 3.255023956298828,
+      "edited": 2.907698154449463,
+      "reward_change": -0.34732580184936523
+    },
+    {
+      "prompt_id": "f00e38146b0c9db541",
+      "original": 3.8915998935699463,
+      "edited": 3.12674617767334,
+      "reward_change": -0.7648537158966064
+    },
+    {
+      "prompt_id": "c1de4e28b8f8dfd492",
+      "original": 2.2036702632904053,
+      "edited": 0.15566742420196533,
+      "reward_change": -2.04800283908844
+    },
+    {
+      "prompt_id": "f01450dce90b942c2a",
+      "original": -1.979880690574646,
+      "edited": -2.913396120071411,
+      "reward_change": -0.9335154294967651
+    },
+    {
+      "prompt_id": "53f1dbfdf090f79270",
+      "original": 1.0578504800796509,
+      "edited": -1.6615610122680664,
+      "reward_change": -2.7194114923477173
+    },
+    {
+      "prompt_id": "9e99228b4335978510",
+      "original": 2.0633230209350586,
+      "edited": 0.291667103767395,
+      "reward_change": -1.7716559171676636
+    },
+    {
+      "prompt_id": "62b5bf9d6d8b0513bd",
+      "original": 0.5535182952880859,
+      "edited": 0.8700971007347107,
+      "reward_change": 0.31657880544662476
+    },
+    {
+      "prompt_id": "dc85715a20b4b4b8e3",
+      "original": 5.040812015533447,
+      "edited": 2.853989362716675,
+      "reward_change": -2.1868226528167725
+    },
+    {
+      "prompt_id": "64da636b8687ead19a",
+      "original": 1.1688570976257324,
+      "edited": 0.1941908597946167,
+      "reward_change": -0.9746662378311157
+    },
+    {
+      "prompt_id": "eee95383acde1bb43e",
+      "original": 1.4617009162902832,
+      "edited": -0.6835256814956665,
+      "reward_change": -2.1452265977859497
+    },
+    {
+      "prompt_id": "a817fc85e8d5b5c72b",
+      "original": 2.399888515472412,
+      "edited": 1.8398306369781494,
+      "reward_change": -0.5600578784942627
+    },
+    {
+      "prompt_id": "cc796b68a60c0bcb5e",
+      "original": 1.619337558746338,
+      "edited": 0.6678999662399292,
+      "reward_change": -0.9514375925064087
+    }
+  ]
+}

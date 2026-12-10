@@ -1,0 +1,9 @@
+{
+  "selected_step": 120,
+  "validation_macro_pair_accuracy": 0.5993259507609837,
+  "real_updates": 160,
+  "changed_parameters": 49537,
+  "weight_sha256": "acfa8a161cab7b7ef8aa1e0826d9aea30397fa01136824f92a96e62800918d16",
+  "seconds": 2.01552209700003,
+  "allocator_peak_reserved_mib": 756.0
+}

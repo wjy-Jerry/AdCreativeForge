@@ -1,0 +1,22 @@
+{
+  "method": "sana",
+  "precision": "bf16",
+  "settings": {
+    "steps": 8,
+    "width": 256,
+    "height": 160,
+    "frames": 9,
+    "fps": 7
+  },
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "seed": 502,
+  "load_seconds": 37.739528222000445,
+  "skus": [
+    "B085FJSG58",
+    "B07WTMSKBK",
+    "B083PD4V25",
+    "B075ZR4TF7"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "source": {
+    "dataset": "zai-org/ImageRewardDB",
+    "revision": "c493721e19e296eb615420036f2a2eed08412bb4",
+    "license": "Apache-2.0",
+    "files": {
+      "metadata-train.parquet": "0dbadccb812ea20f7072b4dbe76f103c36740c9acdcf07eaccabb6ae110cb3d2",
+      "metadata-validation.parquet": "c022eff66ce7241c8f5eaf8a1314b9fdbf36a562655b1a69a3c8668452c6d3db",
+      "metadata-test.parquet": "318b071eb7a53565138ccc215d6cfeaf513b31ee7c03bda89efb590b2b7cd072",
+      "images/train/train_1.zip": "696662bfac9d27ea1e1e79bb1ed0fa8a6124bb61682e2d23d97cf0d7e5a0209f",
+      "images/validation/validation_1.zip": "8eb57656d6c424b9451240d5f401462107889f2c4781fb3e5f827f7e73a197ea",
+      "images/test/test_1.zip": "73737ce62b3d1aa33a96f788471c263596591c1b749510e686b8bedc7f285e55"
+    },
+    "prompt_targets": {
+      "train": 180,
+      "validation": 48,
+      "test": 72
+    },
+    "selection_seed": 2304,
+    "training_seed": 77311,
+    "updates": 160,
+    "batch_size": 32,
+    "learning_rate": 0.0007
+  },
+  "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "splits": {
+    "test": {
+      "prompts": 72,
+      "images": 386,
+      "pairs": 840
+    },
+    "validation": {
+      "prompts": 48,
+      "images": 303,
+      "pairs": 749
+    },
+    "train": {
+      "prompts": 180,
+      "images": 1131,
+      "pairs": 2836
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "generations": 4,
+  "objectives": [
+    "reference_dino",
+    "clip",
+    "background",
+    "local_texture",
+    "shape_patch_iou"
+  ],
+  "frontier": [
+    "B079TT4NQ5-shared-0",
+    "B079TT4NQ5-feedback-1",
+    "B079TT4NQ5-feedback-2"
+  ]
+}

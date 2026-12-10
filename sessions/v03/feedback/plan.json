@@ -1,0 +1,28 @@
+{
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "config_sha256": "dbb43ff4584178f1fe434b3093a5384e1137325873e81fa1a62a2034ef3f1941",
+  "reward_sha256": "fcd1db5ba2d0311773ca6833125a7f2995972238e61d91827a32743ed30e6c83",
+  "copy_evidence_sha256": "cab4352c08c9e6596d2df318532ea8a45ae17956249d2d5ae765d294298cb307",
+  "skus": [
+    "B082VLWBGD",
+    "B075YMJ254",
+    "B000BIVK5A",
+    "B07WNNYTXW",
+    "B07WVRFRPW",
+    "B07WVRFRR1",
+    "B083PB64RF",
+    "B084D9V7X5",
+    "B083PDYT9D",
+    "B07X8NDNSM",
+    "B079TT4NQ5",
+    "B081D7W2RN"
+  ],
+  "seed_budget": [
+    747,
+    2001,
+    922,
+    6803
+  ],
+  "deployment_scores": "primary reference only",
+  "evaluation_identity": "alternate view"
+}

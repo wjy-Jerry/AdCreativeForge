@@ -1,0 +1,54 @@
+{
+  "arm": "more_steps",
+  "settings": {
+    "width": 256,
+    "height": 160,
+    "frames": 9,
+    "steps": 14,
+    "motion": 127,
+    "augmentation": 0.02,
+    "max_guidance": 3.0,
+    "latent_correlation": 0.0,
+    "seed": 502
+  },
+  "validation": {
+    "baseline": {
+      "eligible": 4,
+      "score": 0.30834513901545285
+    },
+    "low_motion": {
+      "eligible": 4,
+      "score": 0.3447621220331829
+    },
+    "more_steps": {
+      "eligible": 4,
+      "score": 0.41221822037866074
+    },
+    "more_pixels": {
+      "eligible": 4,
+      "score": 0.119310704373151
+    },
+    "shorter": {
+      "eligible": 4,
+      "score": 0.27659767958821707
+    },
+    "image_guidance": {
+      "eligible": 4,
+      "score": 0.36042321649617726
+    },
+    "shared_noise": {
+      "eligible": 3,
+      "score": 0.13023747172291383
+    },
+    "alternate_seed": {
+      "eligible": 4,
+      "score": 0.2387305668340594
+    },
+    "joint": {
+      "eligible": 0,
+      "score": null
+    }
+  },
+  "config_sha256": "cba6594abc147473e58764de7d73168c9843d457dcaef594b9b59b5d7fc46283",
+  "validation_sha256": "de2dd0d621cbc1592fc4f4ae6c178102362980fcccbf01ffb26346160238822c"
+}

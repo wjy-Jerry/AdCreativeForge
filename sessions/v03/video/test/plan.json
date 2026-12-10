@@ -1,0 +1,48 @@
+{
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "config_sha256": "cba6594abc147473e58764de7d73168c9843d457dcaef594b9b59b5d7fc46283",
+  "stage": "test",
+  "skus": [
+    "B085FJSG58",
+    "B07M6PHS9P",
+    "B07DB8XFC6",
+    "B07WTMSKBK",
+    "B07WTN8QXT",
+    "B07WNNYQ1S",
+    "B083PD4V25",
+    "B0887NJDWZ",
+    "B07PZH8L8T",
+    "B075ZR4TF7",
+    "B082DFLRYK",
+    "B07RRBQKFJ"
+  ],
+  "arms": {
+    "baseline": {
+      "width": 256,
+      "height": 160,
+      "frames": 9,
+      "steps": 7,
+      "motion": 127,
+      "augmentation": 0.02,
+      "max_guidance": 3.0,
+      "latent_correlation": 0.0,
+      "seed": 502
+    },
+    "selected": {
+      "width": 256,
+      "height": 160,
+      "frames": 9,
+      "steps": 14,
+      "motion": 127,
+      "augmentation": 0.02,
+      "max_guidance": 3.0,
+      "latent_correlation": 0.0,
+      "seed": 502
+    }
+  },
+  "lock_sha256": "3d124806c3558a1c31e4584e05f27b5fbb8ce1be2807d634afd1a1f21db2c0cc",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.7.1+cu128",
+  "vae_decode_chunk_size": 2,
+  "placement": "FP16 model CPU offload plus UNet forward chunking"
+}

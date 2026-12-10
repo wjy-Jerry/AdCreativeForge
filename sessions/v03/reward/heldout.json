@@ -1,0 +1,99 @@
+{
+  "macro_prompt_pair_accuracy": {
+    "image_only": {
+      "agreement": 0.5663238480371156,
+      "ci95": [
+        0.5172639609618777,
+        0.6148326054630879
+      ],
+      "paired_vs_fixed": {
+        "delta": -0.030897873244364483,
+        "ci95": [
+          -0.1051471036476519,
+          0.037212033823875924
+        ]
+      }
+    },
+    "multimodal": {
+      "agreement": 0.5690709613242508,
+      "ci95": [
+        0.5160648259716242,
+        0.617525859252833
+      ],
+      "paired_vs_fixed": {
+        "delta": -0.028150759957229262,
+        "ci95": [
+          -0.09713571120643491,
+          0.034784371228998426
+        ]
+      }
+    },
+    "fixed": {
+      "agreement": 0.5972217212814801,
+      "ci95": [
+        0.5462837504641233,
+        0.6460488761969025
+      ],
+      "paired_vs_fixed": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "best_of_n": {
+    "2": {
+      "image_only": {
+        "prompts": 72,
+        "human_winner_rate": 0.625,
+        "mean_rank_regret": 0.6388888888888888
+      },
+      "multimodal": {
+        "prompts": 72,
+        "human_winner_rate": 0.5972222222222222,
+        "mean_rank_regret": 0.6666666666666666
+      },
+      "fixed": {
+        "prompts": 72,
+        "human_winner_rate": 0.5972222222222222,
+        "mean_rank_regret": 0.7222222222222222
+      }
+    },
+    "4": {
+      "image_only": {
+        "prompts": 72,
+        "human_winner_rate": 0.3194444444444444,
+        "mean_rank_regret": 1.0694444444444444
+      },
+      "multimodal": {
+        "prompts": 72,
+        "human_winner_rate": 0.3055555555555556,
+        "mean_rank_regret": 1.125
+      },
+      "fixed": {
+        "prompts": 72,
+        "human_winner_rate": 0.3611111111111111,
+        "mean_rank_regret": 1.2916666666666667
+      }
+    },
+    "6": {
+      "image_only": {
+        "prompts": 32,
+        "human_winner_rate": 0.40625,
+        "mean_rank_regret": 1.1875
+      },
+      "multimodal": {
+        "prompts": 32,
+        "human_winner_rate": 0.375,
+        "mean_rank_regret": 1.3125
+      },
+      "fixed": {
+        "prompts": 32,
+        "human_winner_rate": 0.34375,
+        "mean_rank_regret": 1.3125
+      }
+    }
+  }
+}

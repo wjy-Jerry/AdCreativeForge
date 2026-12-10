@@ -110,13 +110,48 @@ def feedback(root):
     plan = load(path / "plan.json")
     rows = read_rows(path / "generations.jsonl")
     for sku in plan["skus"]:
-        assert sum(row["sku"] == sku for row in rows) == 7
-        assert sum(row["sku"] == sku and row["pool"] == "shared" for row in rows) == 1
+        same_sku = [row for row in rows if row["sku"] == sku]
+        assert len(same_sku) == 2 * len(plan["seed_budget"]) - 1
+        for pool in ("best_of_n", "feedback"):
+            used = [r["seed"] for r in same_sku if r["pool"] in {"shared", pool}]
+            assert sorted(used) == sorted(plan["seed_budget"])
     for row in rows:
         assert digest(path / row["image"]) == row["sha256"]
         if row.get("raw_image"):
             assert digest(path / row["raw_image"]) == row["raw_sha256"]
     return len(rows)
+
+
+def video_probes(root):
+    total = 0
+    for label, count in (("animate-fp16", 8), ("sana-bf16", 4), ("sana-nf4", 4)):
+        path = root / "video-alt" / label
+        plan = load(path / "plan.json")
+        rows = read_rows(path / "results.jsonl")
+        assert len(rows) == count and {r["sku"] for r in rows} == set(plan["skus"])
+        for row in rows:
+            assert row["status"] == "completed"
+            directory = path / row["sku"] / row["conditioning"]
+            assert [digest(f) for f in sorted(directory.glob("frame-*.png"))] == row["frame_sha256"]
+            assert digest(directory / "animation.mp4") == row["mp4_sha256"]
+        total += len(rows)
+    return total
+
+
+def modern_probes(root):
+    path = root / "modern-matched"
+    matched = load(path / "matched.json")["models"]
+    sources = {"sdxl_fp16": ROOT / "sessions/v02/probes/sdxl", "flux2_nf4": ROOT / "sessions/v02/probes/klein",
+               **{name: path / name for name in ("sana_fp16", "sana_bf16", "sana_int8")}}
+    assert matched.keys() == sources.keys()
+    cohort = {r["sku"] for r in matched["sdxl_fp16"]["rows"]}
+    for name, folder in sources.items():
+        entry = matched[name]
+        assert entry["measurement_sha256"] == digest(folder / "measurement.json")
+        assert entry["status"] == "completed" and {r["sku"] for r in entry["rows"]} == cohort
+        for row in entry["rows"]:
+            assert digest(folder / f"{row['sku']}.png") == row["sha256"]
+    return len(cohort) * len(sources)
 
 
 def main():
@@ -129,7 +164,8 @@ def main():
     result = {"alignment_updates": alignment(root, splits)}
     if args.extended:
         result.update(video_rows=temporal(root, splits), preference_prompt_groups=reward(root),
-                      sana_outputs=sana(root, splits), feedback_outputs=feedback(root))
+                      sana_outputs=sana(root, splits), feedback_outputs=feedback(root),
+                      alternative_clips=video_probes(root), matched_inference_outputs=modern_probes(root))
     print(json.dumps(result))
 
 

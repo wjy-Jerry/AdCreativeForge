@@ -1,0 +1,35 @@
+{
+  "model": "sana",
+  "setting": "bf16",
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "revision": "83d7a190bfd1fd070570a793d2dab5c7a3231b9d",
+  "load_seconds": 2.1888554630004364,
+  "rows": [
+    {
+      "sku": "B07FKNC3RD",
+      "category": "chair",
+      "seconds": 10.990846345000136,
+      "sha256": "d6de71815416cabc05d358e2c5414ebbdcf1438902d20af4c5bd7e1194b6d705",
+      "constant_image": false,
+      "peak_allocated_mib": 5084.2021484375,
+      "peak_reserved_mib": 5300.0
+    },
+    {
+      "sku": "B07WRL3WYP",
+      "category": "handbag",
+      "seconds": 5.585754574999555,
+      "sha256": "6bc1223cdc62ebfbeb6145e3182765ebd9f2e84a7f167f4b3dc3c8bea760b74e",
+      "constant_image": false,
+      "peak_allocated_mib": 5084.26513671875,
+      "peak_reserved_mib": 5300.0
+    }
+  ],
+  "steps": 4,
+  "seed": 809,
+  "height": 512,
+  "width": 512,
+  "status": "completed",
+  "wall_seconds": 18.788457061999907
+}

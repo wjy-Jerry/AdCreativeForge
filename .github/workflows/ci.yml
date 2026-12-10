@@ -17,4 +17,5 @@ jobs:
       - run: python -m pip install -e '.[test]'
       - run: python -m pytest -q
       - run: python scripts/verify_v02.py --extended
+      - run: python scripts/verify_v03.py --extended
       - run: acf --help
