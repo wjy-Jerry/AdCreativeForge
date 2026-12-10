@@ -221,6 +221,7 @@ def proxy_study(validation, test, output):
     for budget in (1, 2, 4, 7):
         subset = [r for r in rows if r["budget"] == budget]
         baseline = {r["product_id"]: r["dino"] for r in subset if r["method"] == "first"}
+        fixed = {r["product_id"]: r["dino"] for r in subset if r["method"] == "fixed_features"}
         results[budget] = {}
         for method in ("first", "fixed_features", "proxy_learned", "dino_oracle"):
             methods = [r for r in subset if r["method"] == method]
@@ -231,6 +232,11 @@ def proxy_study(validation, test, output):
                     "clip": statistics.mean(r["clip"] for r in methods),
                     "dino_delta": statistics.mean(changes), "ci95": bootstrap(changes, 691, 2000),
                 }
+                if method == "proxy_learned":
+                    paired = [r["dino"] - fixed[r["product_id"]] for r in methods]
+                    results[budget][method]["paired_vs_fixed"] = {
+                        "dino_delta": statistics.mean(paired), "ci95": bootstrap(paired, 691, 2000),
+                    }
     write_rows(out / "selections.jsonl", rows)
     write_json(out / "summary.json", {"status": "exploratory_proxy_only", "best_of_n": results})
 

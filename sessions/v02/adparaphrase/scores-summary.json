@@ -1,0 +1,67 @@
+{
+  "base": {
+    "n": 96,
+    "agreements": 58,
+    "mean_margin": 0.6297140310828885,
+    "seconds": 4.903442416000871
+  },
+  "prompt": {
+    "n": 96,
+    "agreements": 56,
+    "mean_margin": 0.5691659110598266,
+    "seconds": 4.919351186000313,
+    "paired_agreement_vs_base": {
+      "mean": -0.020833333333333332,
+      "bootstrap_95": [
+        -0.08333333333333333,
+        0.041666666666666664
+      ]
+    }
+  },
+  "sft": {
+    "n": 96,
+    "agreements": 57,
+    "mean_margin": 0.5854715920674304,
+    "seconds": 9.707544046000294,
+    "paired_agreement_vs_base": {
+      "mean": -0.010416666666666666,
+      "bootstrap_95": [
+        -0.08333333333333333,
+        0.0625
+      ]
+    }
+  },
+  "qlora": {
+    "n": 96,
+    "agreements": 56,
+    "mean_margin": 0.5863158639209965,
+    "seconds": 9.853219364999859,
+    "paired_agreement_vs_base": {
+      "mean": -0.020833333333333332,
+      "bootstrap_95": [
+        -0.09375,
+        0.052083333333333336
+      ]
+    }
+  },
+  "dpo": {
+    "n": 96,
+    "agreements": 66,
+    "mean_margin": 0.7122881058603525,
+    "seconds": 9.577271313000892,
+    "paired_agreement_vs_base": {
+      "mean": 0.08333333333333333,
+      "bootstrap_95": [
+        0.010416666666666666,
+        0.15625
+      ]
+    },
+    "paired_agreement_vs_sft": {
+      "mean": 0.09375,
+      "bootstrap_95": [
+        0.03125,
+        0.16666666666666666
+      ]
+    }
+  }
+}

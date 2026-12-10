@@ -6,6 +6,7 @@ This research candidate expands the evidence base to 240 attributed products, fo
 - 72 validation images and 448 frozen test images with seven arms. Data, scores, masks and pre-composite output digests are included.
 - Masked inpainting increases alternate-view DINOv2 by 0.291 versus base, with a 95% product bootstrap interval of 0.242 to 0.340. The exact masked pixels come from the explicit foreground composite.
 - Matched-budget rankers, bilingual copy tests, real model probes and visual preference tools. The learned visual ranker uses exploratory DINO-derived labels. Independent visual ratings and graphic-logo annotations remain external dependencies.
+- On a separate licensed Japanese paraphrase task, 32 CUDA updates per PostTrainLab method compare SFT, QLoRA and DPO. DPO agrees with independent human preferences on 66/96 pairs versus 58/96 for the base policy.
 
 The [experiment report](https://github.com/wjy-Jerry/AdCreativeForge/blob/v0.2.0-rc.1/docs/V02_EXPERIMENTS.md) records measured outcomes and failures. The [acceptance report](https://github.com/wjy-Jerry/AdCreativeForge/blob/v0.2.0-rc.1/docs/V02_ACCEPTANCE.md) links the retained evidence.
 

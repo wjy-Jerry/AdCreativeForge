@@ -6,6 +6,15 @@ The repository retains v0.1.0-rc.1 at commit `92c41b6687d02c7904ebb871006ae803d7
 
 The old split grouped SKU, source photo IDs, and brand/model aliases and checked exact SHA-256 collisions. The new mirror-aware dHash audit found 17 cross-split pairs requiring manual identity confirmation, including eight train/test pairs. The old mixed-language copy run produced English for every in-scope Chinese request. Full localization corrected script coverage but retained unsupported material claims. The single prior video probe demonstrated feasibility with a 238.50 s cold-offload generation and visible DINOv2 reference drift. These results remain historical. [Audit JSON](../sessions/v02/audit-v01.json) [Historical report](EXPERIMENTS.md)
 
+| v0.1 source path | Audited behavior | Change in this version |
+| --- | --- | --- |
+| `data.py` | Split by connected SKU, image and brand/model groups. Two views can have similar framing. | Balance four categories and apply mirror-aware perceptual screening across the retained images. |
+| `training.py` | Frozen base modules and trained attention LoRA, with full optimizer and scaler checkpoints. | Reuse the training path on three categories and reserve a fourth for transfer analysis. |
+| `visual.py` | Eight arms and matched seeds shared one warmed inference stack. Logged safety flags and per-image CUDA peaks. | Lock validation choices, add structure and masking, and retain raw pre-composite images. |
+| `metrics.py` and `review.py` | Whole-image CLIP/DINOv2, OCR and yes/no VLM, followed by a fixed score. Blank review templates were present. | Separate foreground and background evidence and add swapped-order VLM, actual agreement import and equal-budget ranking. |
+| `copygen.py` | Localized Qwen generated both scripts. Claims and relevance checks were lexical. | Add finite-output fact constraints and evaluate prompt and finite modes on independent catalog SKUs. |
+| `video.py` | Real temporal diffusion evidence for one drinkware source. DINOv2 compared frame-to-source and adjacent frames. | Evaluate several categories and collect motion-sensitive adjacent-pixel measurements. |
+
 ## Split and training
 
 A fixed 240-product catalog covers four categories with 144 training, 32 validation and 64 test SKUs. All v0.1 groups are excluded. The accepted catalog pairs use source-byte hashes, normalized PNG hashes and mirrored perceptual fingerprints. The test set has sixteen products per category. The paired design samples at the SKU level and predefines validation and test seeds. [Catalog data card](V02_DATA_CARD.md)
@@ -55,7 +64,71 @@ The overall LoRA gain was +0.041 DINOv2 (0.018 to 0.066). The phone-case gain is
 
 OCR detected source wordmarks on ten test products. Mean per-product recall was 0.90 for paste, 0.80 for either inpainting arm and zero for base, LoRA, IP and Canny under exact normalized recognition. A low count and OCR errors limit this observation. The VLM's counterbalanced margins varied by arm, with means 1.47 for base and 2.52 for IP plus inpaint. All 55 usable VLM candidates favored the correct description over the joint foil by mean margin. The foil is too easy to serve as a binary discriminator. Human annotations are still needed before using the margin as a quality signal.
 
-The exploratory proxy ranker trained on validation DINO orderings. On the 61 complete test products, averaged identity cosine was 0.267 for the base-only budget. At budget seven the fixed-feature ranker reached 0.543, the learned proxy reached 0.528 and the DINO oracle reached 0.577. At budget four the fixed and learned rankers both reached approximately 0.536. The learned proxy did not outperform the fixed ranker at full budget. The thresholds and comparisons measure DINO label transfer rather than human preference. [Ranker results](../sessions/v02/proxy-rank/summary.json) [Blinded test packet](../sessions/v02/review-test/packet/index.html)
+An exploratory follow-up kept the category fixed and changed only the foil color on the same eight products. With CUDA FP16, mean margin was positive on 54/55 generated candidates, and only 8/55 were correct in both answer orders. The base, inpaint and IP-plus-inpaint mean margins were 0.884, 1.841 and 1.897. On the eight original catalog photos the mean margin was 1.923, with three correct in both orders. The CPU FP32 check kept 52/55 positive generated margins and zero correct in both orders. The margin remains informative for diagnosing this judge, while absolute confidence and answer-order robustness are unreliable. The two runs differ in precision and device. [CUDA raw comparisons](../sessions/v02/vlm-color-foil-cuda/) [CPU raw comparisons](../sessions/v02/vlm-color-foil/)
+
+The exploratory proxy ranker trained on validation DINO orderings. On the 61 complete test products, averaged identity cosine was 0.267 for the base-only budget. At budget seven the fixed-feature ranker reached 0.543, the learned proxy reached 0.528 and the DINO oracle reached 0.577. At budget four the fixed and learned rankers both reached approximately 0.536. The learned-minus-fixed estimate at budget seven was −0.0144 with a paired 95% bootstrap interval of −0.0271 to −0.0017. These comparisons measure DINO label transfer. Independent visual judgments are required to assess human preference. [Ranker results](../sessions/v02/proxy-rank/summary.json) [Blinded test packet](../sessions/v02/review-test/packet/index.html)
+
+## Chinese and English copy
+
+The four-category test generated 384 records with local Qwen2.5-0.5B. Each language and mode evaluated all 64 SKUs. Audience and style tags are assigned deterministically before decoding.
+
+| Language | Mode | Category mention | Supported color mention | Unsupported-claim lexical flags | Style cue | Median inference |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| English | Base | 64/64 | 64/64 | 61/64 | 20/64 | 1.195 s |
+| English | Grounded prompt | 60/64 | 64/64 | 55/64 | 44/64 | 0.828 s |
+| English | Finite facts | 64/64 | 64/64 | 0/64 | 64/64 | 0.047 s |
+| Chinese | Base | 64/64 | 64/64 | 57/64 | 21/64 | 1.862 s |
+| Chinese | Grounded prompt | 59/64 | 61/64 | 50/64 | 24/64 | 1.838 s |
+| Chinese | Finite facts | 64/64 | 64/64 | 0/64 | 64/64 | 0.046 s |
+
+All records met the script heuristic. The finite mode restricts outputs to two hand-authored alternatives per requested locale and style and ranks them by mean conditional likelihood. Its lexical coverage and short format reflect that design. It offers less creative variety than unconstrained decoding. Claim flags are weak signals rather than confirmed factual contradictions, and the style cue is a lexical/length rule. Independent raters would still need to evaluate fluency, persuasiveness, market fit and style fidelity. [Raw copy](../sessions/v02/copy/copy.jsonl) [Copy aggregate](../sessions/v02/copy/summary.json)
+
+### Japanese paraphrase preference study
+
+AdParaphrase-v2.0 contributes real comparative annotations under CC BY-NC-SA 4.0. We keep 384 training, 96 validation and 96 held-out records after exact normalized text screening and minimum vote thresholds. The bridge reuses PostTrainLab's completion-masked BF16 SFT, NF4 QLoRA, and DPO trainer with a frozen SFT reference. Evaluation scores each pair with average completion token log-likelihood and counts agreement with the human winner. All scored policies are loaded in BF16 for this comparison. This setup measures Japanese paraphrase preference on existing alternatives. Chinese and English product claim accuracy, generation fluency and market fit need separate training data and evaluation. [Dataset provenance](../sessions/v02/adparaphrase/dataset.json)
+
+| Policy | Human winner agreements | Paired change vs. base and 95% interval | CUDA updates | Trainer seconds | Peak reservation MiB |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Base | 58/96 | Reference | — | — | — |
+| Prompt | 56/96 | −2.1 pp [−8.3, 4.2] | — | — | — |
+| SFT | 57/96 | −1.0 pp [−8.3, 6.3] | 32 | 40.76 | 2,766 |
+| QLoRA | 56/96 | −2.1 pp [−9.4, 5.2] | 32 | 44.72 | 1,052 |
+| DPO | 66/96 | +8.3 pp [1.0, 15.6] | 32 | 51.28 | 4,328 |
+
+DPO increased agreement by 9.4 percentage points versus its starting SFT policy (paired 95% bootstrap interval 3.1 to 16.7). The estimate covers a single seed, a small held-out set and the subset with clearer human preferences. QLoRA lowered observed peak reservation versus SFT while its agreement interval crossed zero. The report retains the initial pretraining import failure, adapter hashes, trainer histories and pair-level margins. The license-limited corpus text and derived tensors remain local. [Training evidence](../sessions/v02/adparaphrase/training.json) [Paired scores](../sessions/v02/adparaphrase/scores-summary.json)
+
+## Modern backbone and memory probes
+
+All image probes use validation SKUs, 512×512 images and a locked seed of 809. Latencies below are per image after pipeline loading. The first sample in each process includes CUDA warmup. Allocator reservation is PyTorch's reported peak. It can exceed the card's physical capacity under WSL and Windows memory management. These probes assess feasibility with different checkpoints and sampling recipes. The paired SD 1.5 benchmark remains the source of product-preservation estimates.
+
+| Checkpoint and execution | Images | Steps | Per-image seconds | Peak reservation MiB |
+| --- | ---: | ---: | --- | ---: |
+| SDXL Turbo FP16 with model CPU offload | 4 | 4 | 17.21, 5.66, 6.58, 6.12 | 5,310 |
+| SDXL Turbo FP16 resident | 1 | 4 | 11.34 | 9,056 |
+| SDXL Turbo FP16 offload with sliced attention | 1 | 4 | 14.43 | 5,316 |
+| Sana 600M with model CPU offload | 4 | 12 | 12.67, 6.99, 5.95, 5.84 | 5,302 |
+| Sana 600M int8 transformer with other modules offloaded | 4 | 12 | 20.91, 8.59, 8.06, 8.45 | 6,154 |
+
+On the matched first SDXL SKU, resident placement and default offload produced byte-identical PNGs. Slicing did not reduce peak reservation for that sample and produced a different digest. One cold probe per setting provides feasibility measurements with limited timing comparability. Sana uses FP16 transformer weights and BF16 text encoder and VAE with model offload. [Raw probes](../sessions/v02/probes/) [Pinned checkpoint hashes](../sessions/v02/upstream-checksums.json)
+
+For Sana int8, bitsandbytes kept the quantized transformer on CUDA because that module could not move to CPU. All four images decoded. Relative to the FP16 model-offload path, this particular placement increased peak reservation by 852 MiB and increased elapsed time on every SKU. This is an end-to-end placement and quantization comparison. [Sana int8 raw run](../sessions/v02/probes/sana-int8/measurement.json)
+
+The community FLUX.1 4-bit artifact exposed weights without the `model_index.json` required by the loader. The run reached model discovery and stopped before allocating CUDA tensors. Sana int8 and FLUX.2 NF4 initially failed in Triton's extension build because the WSL environment lacked `Python.h`. Later FLUX.2 attempts reached CUDA model loading before hitting a positional prompt mismatch and a missing tokenizer chat template. The retry passes the prompt by name and includes the tokenizer template from the same pinned upstream revision. [FLUX.1 loader failure](../sessions/v02/probes/flux-alt/measurement.json) [Quantization setup failure](../sessions/v02/attempts/quantization-preflight.txt) [FLUX.2 prompt failure](../sessions/v02/attempts/klein-positional-prompt/measurement.json) [FLUX.2 tokenizer failure](../sessions/v02/attempts/klein-missing-chat-template/measurement.json)
+
+## Temporal quality
+
+Stable Video Diffusion XT generated four genuine nine-frame clips at 384×224 and 7 fps, with eight denoising steps, CPU offload and chunked decoding. All frames passed distinct-byte checks.
+
+| SKU category | Seconds | Peak reservation MiB | Source DINOv2 | Adjacent DINOv2 |
+| --- | ---: | ---: | ---: | ---: |
+| Chair | 67.86 | 3,768 | 0.321 | 0.662 |
+| Handbag | 56.31 | 3,766 | 0.080 | 0.631 |
+| Phone case | 55.46 | 3,766 | 0.726 | 0.885 |
+| Shoe | 55.06 | 3,766 | 0.210 | 0.649 |
+
+The chair, handbag and shoe clips show strong saturation and lost geometry after their initial frame. The phone case preserves more of the original outline but alters its details. In the handbag failure, adjacent similarity remains 0.631 even as source similarity drops to 0.080. Under the reduced-resolution and reduced-step settings, the model runs on the target GPU but quality is inconsistent. The older v0.1 sample used different resolution, steps, frame count and product category. [Actual frames and clips](../sessions/v02/probes/svd/) [Failure panel](../sessions/v02/probes/svd/contact-sheet.png)
+
+AnimateDiff plus RGB SparseCtrl generated a second nine-frame clip for the same chair in 19.81 s at 4,360 MiB peak reservation. The mean identity cosine was 0.094 despite frame zero scoring 0.939. The next eight frames lost the product and reached source cosines from −0.038 to 0.026. Different conditioning architectures and samplers make this a feasibility comparison. These results support keeping product video behind quality review on this hardware and setting. [AnimateDiff clip and record](../sessions/v02/probes/animatediff/)
 
 ## Measurement boundaries
 
@@ -66,3 +139,9 @@ The exploratory proxy ranker trained on validation DINO orderings. On the 61 com
 - The forced-choice VLM compares one target description and one category/color foil twice with swapped letters. We report the order-cancelled logit margin and the rate of choosing the target in both orders. Source-image checks give a weak catalog sanity control.
 - Human visual judgments remain external. The blinded packet and importer produce no labels in their absence. The exploratory ranker regresses pairwise DINOv2 ordering from validation features that exclude the target DINOv2 cosine. It compares against an equal-budget fixed-feature ranker and a DINOv2 oracle.
 - Bootstrap intervals are descriptive for the observed products and seed. None of the measured outcomes represent clicks, conversions or revenue.
+
+## Advertising workflow implications
+
+For a catalog refresh that requires the same product, the measured output supports a background-only editing path with a checked foreground mask. Review the matte, seams, visible markings and geometry before exporting. For concept exploration where a redraw is permitted, Canny can preserve outlines while still changing SKU details. The demo displays the source and paired outcomes so a reviewer can see this trade-off.
+
+The finite facts copy mode is appropriate for drafts with a restricted product claim vocabulary. Free generation needs claim and language review. The four SVD clips and the additional SparseCtrl failure justify treating short temporal samples as research assets until product drift and frame stability meet independent review criteria. A later marketplace experiment would need verified creatives, comparable traffic allocation and a preregistered outcome to estimate business impact.

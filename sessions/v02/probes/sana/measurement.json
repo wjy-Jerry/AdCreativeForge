@@ -1,0 +1,53 @@
+{
+  "model": "sana",
+  "setting": "offload",
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "revision": "83d7a190bfd1fd070570a793d2dab5c7a3231b9d",
+  "load_seconds": 9.66672027200002,
+  "status": "completed",
+  "rows": [
+    {
+      "sku": "B07FKNC3RD",
+      "category": "chair",
+      "seconds": 12.672272363000047,
+      "sha256": "98314546ed18bc5edec1981809f197a96c79bcf1329451a1c9c385d4fa514f7a",
+      "constant_image": false,
+      "peak_allocated_mib": 5083.55078125,
+      "peak_reserved_mib": 5300.0
+    },
+    {
+      "sku": "B07WRL3WYP",
+      "category": "handbag",
+      "seconds": 6.986656323000716,
+      "sha256": "0aca05b6602fa5e285c0b3b56387fba9b6d64b87809b6cf8a34bec9cd1c89cae",
+      "constant_image": false,
+      "peak_allocated_mib": 5084.26513671875,
+      "peak_reserved_mib": 5302.0
+    },
+    {
+      "sku": "B085S2T6DC",
+      "category": "phone case",
+      "seconds": 5.952917682000589,
+      "sha256": "ddd8f2e20c64622bbde7f3aaec291d1658cbca60f0752e9b4a241fea279621a5",
+      "constant_image": false,
+      "peak_allocated_mib": 5084.26513671875,
+      "peak_reserved_mib": 5300.0
+    },
+    {
+      "sku": "B07913QP2M",
+      "category": "shoe",
+      "seconds": 5.838133430999733,
+      "sha256": "f93d95dd8370d6cd78432e673f4c6072f2576a9e613fc8ee3c26d09cdace19c4",
+      "constant_image": false,
+      "peak_allocated_mib": 5084.26513671875,
+      "peak_reserved_mib": 5300.0
+    }
+  ],
+  "steps": 12,
+  "seed": 809,
+  "height": 512,
+  "width": 512,
+  "wall_seconds": 41.5492726020002
+}

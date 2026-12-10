@@ -1,0 +1,20 @@
+{
+  "model": "klein",
+  "setting": "NF4 transformer and text encoder on CUDA",
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "load_seconds": 92.84585644700019,
+  "rows": [],
+  "steps": 4,
+  "seed": 809,
+  "height": 512,
+  "width": 512,
+  "status": "failed",
+  "error_type": "ValueError",
+  "error": "Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating",
+  "peak_allocated_mib": 4966.4619140625,
+  "peak_reserved_mib": 5022.0,
+  "wall_seconds": 92.85643458300001
+}

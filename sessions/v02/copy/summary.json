@@ -1,0 +1,67 @@
+{
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "backend": "cuda",
+  "groups": {
+    "en/base": {
+      "n": 64,
+      "median_seconds": 1.1947423250001066,
+      "category_mentioned": 64,
+      "supported_color_mentioned": 64,
+      "language_script_match": 64,
+      "flags": 61,
+      "two_nonempty_lines": 45,
+      "style_cue_pass": 20
+    },
+    "en/finite_facts": {
+      "n": 64,
+      "median_seconds": 0.047280653500138214,
+      "category_mentioned": 64,
+      "supported_color_mentioned": 64,
+      "language_script_match": 64,
+      "flags": 0,
+      "two_nonempty_lines": 64,
+      "style_cue_pass": 64
+    },
+    "en/grounded_prompt": {
+      "n": 64,
+      "median_seconds": 0.8284531790000074,
+      "category_mentioned": 60,
+      "supported_color_mentioned": 64,
+      "language_script_match": 64,
+      "flags": 55,
+      "two_nonempty_lines": 62,
+      "style_cue_pass": 44
+    },
+    "zh/base": {
+      "n": 64,
+      "median_seconds": 1.8622098549999464,
+      "category_mentioned": 64,
+      "supported_color_mentioned": 64,
+      "language_script_match": 64,
+      "flags": 57,
+      "two_nonempty_lines": 0,
+      "style_cue_pass": 21
+    },
+    "zh/finite_facts": {
+      "n": 64,
+      "median_seconds": 0.04606950349989347,
+      "category_mentioned": 64,
+      "supported_color_mentioned": 64,
+      "language_script_match": 64,
+      "flags": 0,
+      "two_nonempty_lines": 64,
+      "style_cue_pass": 64
+    },
+    "zh/grounded_prompt": {
+      "n": 64,
+      "median_seconds": 1.8383943334999913,
+      "category_mentioned": 59,
+      "supported_color_mentioned": 61,
+      "language_script_match": 64,
+      "flags": 50,
+      "two_nonempty_lines": 1,
+      "style_cue_pass": 24
+    }
+  }
+}

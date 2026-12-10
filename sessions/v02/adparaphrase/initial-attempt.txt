@@ -1,0 +1,5 @@
+The initial pinned upstream trainer invocation failed before loading a model.
+Entry point: scripts/posttrain_adparaphrase.py
+Upstream source: PostTrainLab posttrainlab/data.py, from jsonschema import Draft202012Validator
+Actual error: ModuleNotFoundError: No module named 'jsonschema'
+The isolated Python environment was updated to include jsonschema and its runtime dependencies before retrying.

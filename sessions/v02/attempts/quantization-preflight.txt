@@ -1,0 +1,7 @@
+Initial Sana int8 and FLUX.2 klein NF4 runs failed before loading a pipeline.
+Observed GCC diagnostic from Triton's CUDA extension: fatal error: Python.h: No such file or directory.
+Python was 3.12 on Ubuntu WSL2. The resolved CUDA compilation path referenced /usr/include/python3.12.
+The original commands exited with code 1 and produced no candidate image or GPU benchmark.
+The retry uses headers extracted from the Ubuntu archive in a separate workspace directory.
+Header package: libpython3.12-dev_3.12.3-1ubuntu0.18_amd64.deb
+Package SHA-256: f44ecc7ae683250347921fe713e39000276c71cfb601f9c5ff285bcb28b80429

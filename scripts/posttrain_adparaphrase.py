@@ -14,6 +14,7 @@ import time
 import unicodedata
 
 from adcreativeforge.io import digest, read_rows, stable_id, write_json, write_rows
+from adcreativeforge.metrics import bootstrap
 
 REVISION = "354efd4ee212a1a6a48661338bda13dfe4e0bf84"
 UPSTREAM_COMMIT = "1f9be1be697fca05872b5834f0a3f4e541eff040"
@@ -151,6 +152,7 @@ def evaluate(args, logs):
     rows = read_rows(args.scratch/"test.jsonl")
     reported = []
     table = {}
+    agreements = {}
     for mode in ("base", "prompt", "sft", "qlora", "dpo"):
         if mode in logs and logs[mode]["status"] != "completed":
             continue
@@ -177,8 +179,17 @@ def evaluate(args, logs):
             margins.append(margin)
             reported.append({"pair_id": row["pair_id"], "mode": mode, "margin": margin,
                              "human_vote_counts": row["votes"]})
-        table[mode] = {"n": len(margins), "agreements": sum(m > 0 for m in margins),
-                       "mean_margin": statistics.mean(margins), "seconds": time.perf_counter()-start}
+        agreements[mode] = [int(margin > 0) for margin in margins]
+        record = {"n": len(margins), "agreements": sum(agreements[mode]),
+                  "mean_margin": statistics.mean(margins), "seconds": time.perf_counter()-start}
+        baselines = ("base", "sft") if mode == "dpo" else ("base",)
+        for baseline in baselines:
+            if mode == baseline or baseline not in agreements:
+                continue
+            change = [current - previous for current, previous in zip(agreements[mode], agreements[baseline])]
+            record[f"paired_agreement_vs_{baseline}"] = {"mean": statistics.mean(change),
+                                                          "bootstrap_95": bootstrap(change, 624, 2000)}
+        table[mode] = record
         del model
         import gc
         gc.collect()

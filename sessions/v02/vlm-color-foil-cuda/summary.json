@@ -1,0 +1,57 @@
+{
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "candidates_sha256": "e526701ae796f411411b96946e5087f044b4f10c76649aa7c09760f86aa940a7",
+  "model_revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "groups": {
+    "base": {
+      "n": 8,
+      "positive": 8,
+      "positive_both_orders": 0,
+      "mean_margin": 0.8842285871505737
+    },
+    "canny": {
+      "n": 8,
+      "positive": 8,
+      "positive_both_orders": 0,
+      "mean_margin": 0.7772921323776245
+    },
+    "inpaint": {
+      "n": 8,
+      "positive": 8,
+      "positive_both_orders": 3,
+      "mean_margin": 1.8411625027656555
+    },
+    "ip": {
+      "n": 7,
+      "positive": 6,
+      "positive_both_orders": 1,
+      "mean_margin": 1.24880051612854
+    },
+    "ip_inpaint": {
+      "n": 8,
+      "positive": 8,
+      "positive_both_orders": 4,
+      "mean_margin": 1.8972477912902832
+    },
+    "lora": {
+      "n": 8,
+      "positive": 8,
+      "positive_both_orders": 0,
+      "mean_margin": 0.922809362411499
+    },
+    "paste": {
+      "n": 8,
+      "positive": 8,
+      "positive_both_orders": 0,
+      "mean_margin": 1.2699236273765564
+    },
+    "source": {
+      "n": 8,
+      "positive": 8,
+      "positive_both_orders": 3,
+      "mean_margin": 1.9226211905479431
+    }
+  }
+}

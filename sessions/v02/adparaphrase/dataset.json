@@ -1,0 +1,23 @@
+{
+  "repository": "cyberagent/AdParaphrase-v2.0",
+  "revision": "354efd4ee212a1a6a48661338bda13dfe4e0bf84",
+  "license": "CC BY-NC-SA 4.0",
+  "configuration": "pt",
+  "minimum_winner_votes": 6,
+  "minimum_vote_margin": 3,
+  "counts": {
+    "test": 96,
+    "validation": 96,
+    "train": 384
+  },
+  "parquet_sha256": {
+    "test": "d766c0612f3018d2eb7a682922932fa5a7347e7a23db68cc4d66cf6bc4eb72f7",
+    "validation": "fc77e8352f3959e7b775b5d6aac6b6fa0cd2024312f4a8aa953e06d63a766826",
+    "train": "a65d7ff07c6bb23ac99a3a58db5ee4b84359a6a125a68831c6d361deacc93aaa"
+  },
+  "sha256": {
+    "test": "abbbb8a3ea687f3462908b7e0ec670fca4de5b3abd180393f4dcb8dab3aae01c",
+    "validation": "b8557818a1d766d284bfe67886380a0a98ea45eeb4499974758b1355bef54145",
+    "train": "2cf0682f0d85553d720c1168146eca206f7733cb3e78f0fa9a562b16d1c4936b"
+  }
+}

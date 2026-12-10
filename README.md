@@ -72,9 +72,23 @@ python -m adcreativeforge.catalog --output runs/rebuilt-v02 --cache data/raw \
   --historical data/processed/manifest.jsonl
 ```
 
-The reproduction script writes a fresh run directory. It leaves the recorded evidence and the historical v0.1 directories intact. Optional model downloads are separate. Use the model cards to review terms before downloading and using each checkpoint.
+The reproduction script writes to `runs/reproduction-v02` by default. See the [model card](docs/V02_MODEL_CARD.md) for optional backbone and video probes, their runtime environments and checkpoint terms.
+
+Reproduce the harder VLM color control against retained candidates with the pinned SmolVLM snapshot. Use `CUDA_VISIBLE_DEVICES=''` for the CPU FP32 comparison.
+
+```bash
+python scripts/evaluate_v02_color_foil.py --manifest data/catalog-v02/manifest.jsonl \
+  --run sessions/v02/test --model .cache/models/vlm --output runs/vlm-color-foil
+```
 
 For the Japanese license-limited research study, install [requirements/v02-posttrain.txt](requirements/v02-posttrain.txt) in a separate CUDA environment. Check out [PostTrainLab at the frozen revision](https://github.com/wjy-Jerry/PostTrainLab/tree/1f9be1be697fca05872b5834f0a3f4e541eff040), then use the pinned `ads` snapshot and `scripts/posttrain_adparaphrase.py`. Keep `--scratch` outside shared evidence so it can contain the language data and local adapters.
+
+```bash
+python scripts/fetch_models.py "$PWD/.cache/models" --lock configs/v02-models.json --only ads
+python scripts/posttrain_adparaphrase.py --source .cache/models/v02-models/ads \
+  --model .cache/models/qwen --upstream /path/to/pinned/PostTrainLab \
+  --scratch .cache/adparaphrase-research --output runs/adparaphrase
+```
 
 ## Browse retained results
 

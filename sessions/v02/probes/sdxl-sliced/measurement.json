@@ -1,0 +1,26 @@
+{
+  "model": "sdxl",
+  "setting": "sliced",
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+  "load_seconds": 1.130144110999936,
+  "status": "completed",
+  "rows": [
+    {
+      "sku": "B07FKNC3RD",
+      "category": "chair",
+      "seconds": 14.426532831000259,
+      "sha256": "429b3ee118647f34b731cf4e15e1bcda3399cb7b504c528d233e12f5468ba9c1",
+      "constant_image": false,
+      "peak_allocated_mib": 5083.42626953125,
+      "peak_reserved_mib": 5316.0
+    }
+  ],
+  "steps": 4,
+  "seed": 809,
+  "height": 512,
+  "width": 512,
+  "wall_seconds": 15.801575211999989
+}

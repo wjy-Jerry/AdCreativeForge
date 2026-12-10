@@ -1,0 +1,20 @@
+{
+  "model": "klein",
+  "setting": "NF4 transformer and text encoder on CUDA",
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "load_seconds": 97.66301395400023,
+  "rows": [],
+  "steps": 4,
+  "seed": 809,
+  "height": 512,
+  "width": 512,
+  "status": "failed",
+  "error_type": "ValueError",
+  "error": "Provide either `prompt` or `prompt_embeds`. Cannot leave both `prompt` and `prompt_embeds` undefined.",
+  "peak_allocated_mib": 4965.8837890625,
+  "peak_reserved_mib": 5010.0,
+  "wall_seconds": 97.67327399399983
+}

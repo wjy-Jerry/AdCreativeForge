@@ -1,0 +1,170 @@
+{
+  "control": {
+    "model": "lllyasviel/control_v11p_sd15_canny",
+    "revision": "115a470d547982438f70198e353a921996e2e819",
+    "files": {
+      "diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "9ed3a7f834aca0d2b26f9c7f186b3ee29465de1d13e152459e8c9cbb25a0c0bc",
+        "bytes": 722598642
+      }
+    }
+  },
+  "sdxl": {
+    "model": "stabilityai/sdxl-turbo",
+    "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+    "files": {
+      "text_encoder/model.fp16.safetensors": {
+        "sha256": "660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd",
+        "bytes": 246144152
+      },
+      "text_encoder_2/model.fp16.safetensors": {
+        "sha256": "ec310df2af79c318e24d20511b601a591ca8cd4f1fce1d8dff822a356bcdb1f4",
+        "bytes": 1389382176
+      },
+      "unet/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "48fa46161a745f48d4054df3fe13804ee255486bca893403b60373c188fd1bdb",
+        "bytes": 5135149760
+      },
+      "vae/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "02ee4bd18e5d16e7fe5fc5b85b4aefa2cba6db28897f674226c9d6ddd2f34f06",
+        "bytes": 167335342
+      }
+    }
+  },
+  "sana": {
+    "model": "Efficient-Large-Model/Sana_600M_512px_diffusers",
+    "revision": "83d7a190bfd1fd070570a793d2dab5c7a3231b9d",
+    "files": {
+      "text_encoder/model.fp16-00001-of-00002.safetensors": {
+        "sha256": "e909230aabafad02d097c7dc02f2ae062b4e6b0593477c1f07679d277e09ce71",
+        "bytes": 4988024144
+      },
+      "text_encoder/model.fp16-00002-of-00002.safetensors": {
+        "sha256": "48e14f6b7a917e54cabc4ff2047ac2bfe0dae663e771eed3a8acf4ea27dcac18",
+        "bytes": 240691624
+      },
+      "tokenizer/tokenizer.json": {
+        "sha256": "5f7eee611703c5ce5d1eee32d9cdcfe465647b8aff0c1dfb3bed7ad7dbb05060",
+        "bytes": 34362873
+      },
+      "tokenizer/tokenizer.model": {
+        "sha256": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+        "bytes": 4241003
+      },
+      "transformer/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "4616f5f26161c4f072083edcd9b771b8a840057602e928dca00c8a05175b22a3",
+        "bytes": 1183558264
+      },
+      "vae/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "15a4b09e56d95b768a0ec9da50b702e21d920333fc9b3480d66bb5c7fad9d87f",
+        "bytes": 1249044836
+      }
+    }
+  },
+  "flux_alt": {
+    "model": "SiliconNetwork/FLUX.1-schnell-4bit",
+    "revision": "d058086f2a8b7edbfa149b0df708563e8c8a6e33",
+    "files": {
+      "text_encoder/0.safetensors": {
+        "sha256": "bed7a5d5508c439a8c2f4bee65facb983ad5b51ed62eabb9d0bbebef38641751",
+        "bytes": 69436582
+      },
+      "text_encoder_2/0.safetensors": {
+        "sha256": "c6276bb5ce76b96f8749a11ea260d44b4e4086638289993d63759f5863bd9a24",
+        "bytes": 2145878330
+      },
+      "text_encoder_2/1.safetensors": {
+        "sha256": "d60843d0ba4fa6a3675afcef08d089f32b3f1f9e6a0547d0deac76e0fffda2d2",
+        "bytes": 533312161
+      },
+      "transformer/0.safetensors": {
+        "sha256": "7d5c58a05745e3c9440364863eada6de7e81fc9e0531c6cdaa475683c774d99f",
+        "bytes": 2123862672
+      },
+      "transformer/1.safetensors": {
+        "sha256": "b3cce266fa201de3aa3b1a48d4d1deb0a70d97ac6574f88a2e09e491223a4fa3",
+        "bytes": 2141393618
+      },
+      "transformer/2.safetensors": {
+        "sha256": "5832fe7c8238f27ac38abc9a78ea5e0e7d7bf5154df99086973dea95a0205937",
+        "bytes": 2130572514
+      },
+      "transformer/3.safetensors": {
+        "sha256": "c39388e3d20a0c69c647780e4399b5585d6dddf72e829290574c541d718eddae",
+        "bytes": 297640239
+      },
+      "vae/0.safetensors": {
+        "sha256": "69fe087c512933d1755e759caed00459050763e9a03e5deb8059b96e19880cc1",
+        "bytes": 164654152
+      }
+    }
+  },
+  "klein": {
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+    "files": {
+      "text_encoder/model-00001-of-00002.safetensors": {
+        "sha256": "8c0506e7f4936fa7e26183a4fd8da4e2bdbc5990ba64ae441f965d51228f36ea",
+        "bytes": 4967215360
+      },
+      "text_encoder/model-00002-of-00002.safetensors": {
+        "sha256": "82f2bd839378541b0557bfabaf37c7d3d637071fdcb73302dedd7cf61162ce07",
+        "bytes": 3077766632
+      },
+      "tokenizer/chat_template.jinja": {
+        "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "bytes": 4168
+      },
+      "tokenizer/tokenizer.json": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      "transformer/diffusion_pytorch_model.safetensors": {
+        "sha256": "9f29f9edcfdae452a653ffb51a534ca4decd389952c225724ff3b94042612a6e",
+        "bytes": 7751109744
+      },
+      "vae/diffusion_pytorch_model.safetensors": {
+        "sha256": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04",
+        "bytes": 168120878
+      }
+    }
+  },
+  "motion": {
+    "model": "guoyww/animatediff-motion-adapter-v1-5-3",
+    "revision": "2e8139b1d1269fd8a21deb96ad19455e187692eb",
+    "files": {
+      "diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "aafc03722c0c50000d83852bd308d23743bfa36abd408eda4d66b9d67fa94db2",
+        "bytes": 1670875648
+      }
+    }
+  },
+  "sparse": {
+    "model": "guoyww/animatediff-sparsectrl-rgb",
+    "revision": "b8003d681d813c095e459b9141122894daff2d13",
+    "files": {
+      "diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "3b64ad7701c41bca81a98eb12fc5a34e78970b367624f42cf1e8656c18c8d571",
+        "bytes": 993972352
+      }
+    }
+  },
+  "ads": {
+    "model": "cyberagent/AdParaphrase-v2.0",
+    "revision": "354efd4ee212a1a6a48661338bda13dfe4e0bf84",
+    "files": {
+      "pt/test-00000-of-00001.parquet": {
+        "sha256": "d766c0612f3018d2eb7a682922932fa5a7347e7a23db68cc4d66cf6bc4eb72f7",
+        "bytes": 33879
+      },
+      "pt/train-00000-of-00001.parquet": {
+        "sha256": "a65d7ff07c6bb23ac99a3a58db5ee4b84359a6a125a68831c6d361deacc93aaa",
+        "bytes": 506366
+      },
+      "pt/valid-00000-of-00001.parquet": {
+        "sha256": "fc77e8352f3959e7b775b5d6aac6b6fa0cd2024312f4a8aa953e06d63a766826",
+        "bytes": 34129
+      }
+    }
+  }
+}

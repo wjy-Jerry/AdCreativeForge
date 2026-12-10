@@ -41,7 +41,6 @@ def stats():
 
 def image_probe(manifest, model_root, output, label, setting, samples=4):
     import torch
-    from diffusers import FluxPipeline, SanaPipeline, StableDiffusionXLPipeline
 
     root, output, manifest = map(Path, (model_root, output, manifest))
     output.mkdir(parents=True, exist_ok=True)
@@ -54,9 +53,13 @@ def image_probe(manifest, model_root, output, label, setting, samples=4):
         path, revision = snapshot(root, key)
         report["revision"] = revision
         if label == "sdxl":
+            from diffusers import StableDiffusionXLPipeline
+
             pipe = StableDiffusionXLPipeline.from_pretrained(path, variant="fp16", torch_dtype=torch.float16)
             kwargs = {"guidance_scale": 0.0, "num_inference_steps": 4}
         elif label == "sana":
+            from diffusers import SanaPipeline
+
             if setting == "int8":
                 from diffusers import BitsAndBytesConfig, SanaTransformer2DModel
                 model = SanaTransformer2DModel.from_pretrained(
@@ -84,6 +87,8 @@ def image_probe(manifest, model_root, output, label, setting, samples=4):
             report["setting"] = "NF4 transformer and text encoder on CUDA"
             kwargs = {"guidance_scale": 1.0, "num_inference_steps": 4, "max_sequence_length": 128}
         else:
+            from diffusers import FluxPipeline
+
             pipe = FluxPipeline.from_pretrained(path, torch_dtype=torch.bfloat16)
             kwargs = {"guidance_scale": 0.0, "num_inference_steps": 4, "max_sequence_length": 128}
         if label != "klein":
@@ -96,13 +101,14 @@ def image_probe(manifest, model_root, output, label, setting, samples=4):
         pipe.set_progress_bar_config(disable=True)
         report["load_seconds"] = time.perf_counter() - beginning
         rows = []
+        report.update(rows=rows, steps=kwargs["num_inference_steps"], seed=809, height=512, width=512)
         for row in examples(manifest, "val")[:samples]:
             torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
             start = time.perf_counter()
             with torch.inference_mode():
                 image = pipe(
-                    briefing(row["facts"]), width=512, height=512,
+                    prompt=briefing(row["facts"]), width=512, height=512,
                     generator=torch.Generator().manual_seed(809), **kwargs,
                 ).images[0]
             torch.cuda.synchronize()
@@ -112,8 +118,7 @@ def image_probe(manifest, model_root, output, label, setting, samples=4):
             rows.append({"sku": row["product_id"], "category": row["facts"]["category"],
                          "seconds": time.perf_counter() - start, "sha256": digest(filename),
                          "constant_image": constant, **stats()})
-        status = "degenerate_outputs" if any(row["constant_image"] for row in rows) else "completed"
-        report.update(status=status, rows=rows, steps=kwargs["num_inference_steps"], seed=809, height=512, width=512)
+        report["status"] = "degenerate_outputs" if any(row["constant_image"] for row in rows) else "completed"
     except Exception as error:
         report.update(status="failed", error_type=type(error).__name__, error=str(error), **stats())
     report["wall_seconds"] = time.perf_counter() - beginning

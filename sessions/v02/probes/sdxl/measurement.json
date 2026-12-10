@@ -1,0 +1,53 @@
+{
+  "model": "sdxl",
+  "setting": "offload",
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "manifest_sha256": "61e4e51a69b032ef6dc670331c03cd919e61c19c3b002028c2b26291bfed4274",
+  "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+  "load_seconds": 2.7578478820000782,
+  "status": "completed",
+  "rows": [
+    {
+      "sku": "B07FKNC3RD",
+      "category": "chair",
+      "seconds": 17.209935060000134,
+      "sha256": "73a96c5ffbb27312af78e318037e984b4db6ebde570d0dafac0c889d74c49c51",
+      "constant_image": false,
+      "peak_allocated_mib": 5083.42626953125,
+      "peak_reserved_mib": 5310.0
+    },
+    {
+      "sku": "B07WRL3WYP",
+      "category": "handbag",
+      "seconds": 5.657164544999887,
+      "sha256": "c702cd83e70d7f78bc11dffbb78d70bbb59fbb914ae81dc259f959135405e9ea",
+      "constant_image": false,
+      "peak_allocated_mib": 5083.42626953125,
+      "peak_reserved_mib": 5310.0
+    },
+    {
+      "sku": "B085S2T6DC",
+      "category": "phone case",
+      "seconds": 6.577519894000034,
+      "sha256": "989777a91dfdf963874d9a34740213716d8f1db5200be4ff0c34385bbd5c4130",
+      "constant_image": false,
+      "peak_allocated_mib": 5083.42626953125,
+      "peak_reserved_mib": 5310.0
+    },
+    {
+      "sku": "B07913QP2M",
+      "category": "shoe",
+      "seconds": 6.124410232999708,
+      "sha256": "62f4cd41dfdc84ebe88f39e5217bf027dc9ce3679c055890fd9c017dea76e6fd",
+      "constant_image": false,
+      "peak_allocated_mib": 5083.42626953125,
+      "peak_reserved_mib": 5310.0
+    }
+  ],
+  "steps": 4,
+  "seed": 809,
+  "height": 512,
+  "width": 512,
+  "wall_seconds": 38.59608684099976
+}

@@ -104,6 +104,7 @@
       "text_encoder/model-00002-of-00002.safetensors",
       "text_encoder/model.safetensors.index.json",
       "tokenizer/added_tokens.json",
+      "tokenizer/chat_template.jinja",
       "tokenizer/merges.txt",
       "tokenizer/special_tokens_map.json",
       "tokenizer/tokenizer.json",
