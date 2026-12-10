@@ -1,0 +1,34 @@
+{
+  "clip": {
+    "source": "clip",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+  },
+  "dino": {
+    "source": "dino",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+  },
+  "ocr": true,
+  "vlm": {
+    "source": "vlm",
+    "revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3"
+  },
+  "rank_config": {
+    "resolution": 384,
+    "seeds": [
+      2027,
+      3391
+    ],
+    "steps": 16,
+    "guidance": 7.0,
+    "ip_scale": 0.65,
+    "bootstrap_seed": 2028,
+    "bootstrap_trials": 2000,
+    "weights": {
+      "clip": 0.35,
+      "dino": 0.65
+    },
+    "ocr_penalty": 0.1
+  },
+  "candidates_sha256": "9316b81df8011f18cb27d35bb8387f45ce385d54e261878c107a65dfc1effeeb",
+  "manifest_sha256": "bc93bb2a2f783c996a3a0a96109ee9b1ecc36db17ba25985bb94bc8097ee62c7"
+}

@@ -177,22 +177,22 @@ def benchmark(manifest, config_file, output, model, adapter, ip_model, ip_revisi
     return log
 
 
-def refine(pipe, facts, reference, seed, config, score_image, budget=4):
+def refine(pipe, facts, reference, seed, config, score_image, budget=4, lora_loaded=False):
     """Explore prompt and reference strength around the best scored candidate."""
     if budget < 2:
         raise ValueError("Refinement requires at least two candidate evaluations")
     trials = []
     best_score = float("-inf")
     best_image = None
-    best_arm = Arm(False, True, True)
+    best_arm = Arm(False, lora_loaded, True)
     best_scale = config["ip_scale"]
     for i in range(budget):
-        arm = Arm(bool(i), True, True) if i < 2 else best_arm
+        arm = Arm(bool(i), lora_loaded, True) if i < 2 else best_arm
         direction = 1 if i % 2 == 0 else -1
         scale = config["ip_scale"] if i < 2 else min(1.0, max(0.1, best_scale + direction * 0.2))
         candidate_seed = seed_for(seed, i // 2)
         image, flagged = generate(pipe, facts, arm, candidate_seed, dict(config, ip_scale=scale),
-                                  reference, True, True)
+                                  reference, True, lora_loaded)
         score = None if flagged else score_image(image)
         trials.append({"seed": candidate_seed, "method": arm.id, "ip_scale": scale, "score": score,
                        "safety_flagged": flagged, "image": image})
@@ -227,7 +227,7 @@ def optimize(manifest, config_file, output, model, adapter, ip_model, clip, dino
     def score(image):
         return composite(metrics.compute(image, text, target), config, ocr(image))
 
-    winner, trials = refine(pipe, row["facts"], images[0], seed, config, score, budget)
+    winner, trials = refine(pipe, row["facts"], images[0], seed, config, score, budget, bool(adapter))
     output.mkdir(parents=True, exist_ok=True)
     for i, trial in enumerate(trials, start=1):
         image = trial.pop("image")
@@ -235,7 +235,7 @@ def optimize(manifest, config_file, output, model, adapter, ip_model, clip, dino
         image.save(output / name)
         trial.update(image=name, sha256=digest(output / name))
     record = {"product_id": product_id, "split": row["split"], "trials": trials,
-              "manifest_sha256": digest(manifest), "adapter_sha256": digest(adapter)}
+              "manifest_sha256": digest(manifest), "adapter_sha256": digest(adapter) if adapter else None}
     if winner is not None:
         winner.save(output / "winner.png")
         record["winner_sha256"] = digest(output / "winner.png")

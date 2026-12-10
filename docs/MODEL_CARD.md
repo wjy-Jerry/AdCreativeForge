@@ -10,6 +10,7 @@ AdCreativeForge's image adapter fine-tunes SD 1.5 attention projections using PE
 | Image identity proxy | [DINOv2-small](https://huggingface.co/facebook/dinov2-small), Apache 2.0 |
 | Image attribute judgment | [SmolVLM-256M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct), Apache 2.0 |
 | Copy generation | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), Apache 2.0 |
+| Image-to-video research probe | [Stable Video Diffusion XT](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt) and its [upstream model license](../sessions/pilot/video/LICENSE.md) |
 
 Software files use MIT. The SD adapter ships with the [base model use terms](SD15-LICENSE.txt). Upstream weight and data licenses retain independent scope.
 

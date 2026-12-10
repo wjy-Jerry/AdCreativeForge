@@ -43,8 +43,9 @@ def main(argv=None):
     score.add_argument("--no-ocr", action="store_true")
 
     optimize = commands.add_parser("optimize", help="Refine a SKU with a fixed candidate budget")
-    for arg in ("manifest", "config", "output", "model", "adapter", "ip-model", "clip", "dino", "product-id"):
+    for arg in ("manifest", "config", "output", "model", "ip-model", "clip", "dino", "product-id"):
         optimize.add_argument("--" + arg, required=True)
+    optimize.add_argument("--adapter")
     optimize.add_argument("--budget", type=int, default=4)
     optimize.add_argument("--seed", type=int, default=911)
 

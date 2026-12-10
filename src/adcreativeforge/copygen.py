@@ -24,10 +24,19 @@ ZH_CATEGORY = {"water bottle": "水瓶", "mug": "马克杯", "drinking cup": "�
 
 
 def prompt_for(facts, language, market, audience, style, grounded=True):
-    language_instruction = {
-        "zh": "请只用简体中文撰写广告标题和正文。",
-        "en": "Write the headline and body in English.",
-    }[language]
+    if language == "zh":
+        brief = {
+            "语言": "简体中文", "市场": market, "受众": audience, "风格": style,
+            "商品事实": {"品类": ZH_CATEGORY.get(facts["category"], facts["category"]),
+                      "颜色": ZH_COLORS.get(facts["color"], facts["color"])},
+        }
+        rules = "写一条广告标题和一句正文。请只使用简体中文。"
+        if grounded:
+            rules += "仅根据商品事实写作，明确说明品类和颜色。缺失的材质、容量、性能、价格、认证或保证一律省略。"
+        return [
+            {"role": "system", "content": "你是一名广告文案编辑。" + rules},
+            {"role": "user", "content": "请为以下商品写广告。\n" + json.dumps(brief, ensure_ascii=False)},
+        ]
     brief = {"language": language, "market": market, "audience": audience, "style": style, "facts": facts}
     rules = (
         "Only the supplied facts may be asserted. Omit capacities, materials, performance, guarantees, "
@@ -35,7 +44,7 @@ def prompt_for(facts, language, market, audience, style, grounded=True):
         "Write one headline and one short body sentence."
     ) if grounded else "Write one headline and one short body sentence."
     return [
-        {"role": "system", "content": "You write advertising copy. " + rules + " " + language_instruction},
+        {"role": "system", "content": "You write advertising copy. " + rules + " Write the headline and body in English."},
         {"role": "user", "content": json.dumps(brief, ensure_ascii=False)},
     ]
 
@@ -93,8 +102,10 @@ def benchmark_copy(manifest, output, model, revision=None, adapter=None, max_pro
     for product in products:
         for language in ("en", "zh"):
             for grounded in (False, True):
-                messages = prompt_for(product["facts"], language, "US" if language == "en" else "CN",
-                                      "everyday shoppers", "minimal", grounded)
+                market, audience, style = ("US", "everyday shoppers", "minimal") if language == "en" else (
+                    "中国大陆", "日常购物者", "简洁",
+                )
+                messages = prompt_for(product["facts"], language, market, audience, style, grounded)
                 if generator.device == "cuda":
                     torch.cuda.synchronize()
                     torch.cuda.reset_peak_memory_stats()

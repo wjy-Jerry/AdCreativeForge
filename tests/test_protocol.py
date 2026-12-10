@@ -58,7 +58,7 @@ def test_paired_factorial_recovers_known_effect():
 
 def test_copy_checks_facts_and_claim_flags():
     facts = {"color": "blue", "category": "water bottle"}
-    assert '"market": "CN"' in prompt_for(facts, "zh", "CN", "通勤", "简洁")[1]["content"]
+    assert '"市场": "CN"' in prompt_for(facts, "zh", "CN", "通勤", "简洁")[1]["content"]
     assert len({a.id for a in ARMS}) == 8
     assert prompts(facts, False)[0] in prompts(facts, True)[0]
     assert screen("蓝色水瓶，保证不漏", facts, "zh")["heuristic_claim_flags"] == ["absolute", "performance"]

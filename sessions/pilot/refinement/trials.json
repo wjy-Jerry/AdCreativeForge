@@ -1,0 +1,45 @@
+{
+  "product_id": "B086K7FZTG",
+  "split": "val",
+  "trials": [
+    {
+      "seed": 100694843667756537,
+      "method": "p0l1i1",
+      "ip_scale": 0.65,
+      "score": 0.6745861411094666,
+      "safety_flagged": false,
+      "image": "trial-01.png",
+      "sha256": "06f187eba8723741855876081e8d67d795e14812047abb1fa645c7cac201c264"
+    },
+    {
+      "seed": 100694843667756537,
+      "method": "p1l1i1",
+      "ip_scale": 0.65,
+      "score": 0.7672778844833374,
+      "safety_flagged": false,
+      "image": "trial-02.png",
+      "sha256": "5792368a14e2008bd5b669a3d0361074364de7f3914529c1b2e21df3b68c4f1a"
+    },
+    {
+      "seed": 198355566737089080,
+      "method": "p1l1i1",
+      "ip_scale": 0.8500000000000001,
+      "score": 0.7565240301191807,
+      "safety_flagged": false,
+      "image": "trial-03.png",
+      "sha256": "3e4e45a4840adc2092c3dbb99b9c5898cb47c23ba8c27ef7d3482cb05e892865"
+    },
+    {
+      "seed": 198355566737089080,
+      "method": "p1l1i1",
+      "ip_scale": 0.45,
+      "score": 0.7513652421534062,
+      "safety_flagged": false,
+      "image": "trial-04.png",
+      "sha256": "ac2fef95dcde4c7bdbee9f6569fd18ba582bf52bc3e09fbb6c2061c8f475e2fe"
+    }
+  ],
+  "manifest_sha256": "bc93bb2a2f783c996a3a0a96109ee9b1ecc36db17ba25985bb94bc8097ee62c7",
+  "adapter_sha256": "81a073077d44b241a010ab93d4dca36173c4cd25e51222ac5f37eb4b13e9a3e1",
+  "winner_sha256": "5792368a14e2008bd5b669a3d0361074364de7f3914529c1b2e21df3b68c4f1a"
+}

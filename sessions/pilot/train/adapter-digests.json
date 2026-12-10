@@ -1,0 +1,34 @@
+{
+  "checkpoint-000002": {
+    "bytes": 3226184,
+    "sha256": "5544ebc7f87134d56d5f6859ab45af2273f3fd00508ae9b87bda7a04385e593f"
+  },
+  "checkpoint-000004": {
+    "bytes": 3226184,
+    "sha256": "9e6714e0c7c6e51b05f43ad53a3256611aa4c6cd28f5def7a20bb55341138554"
+  },
+  "checkpoint-000020": {
+    "bytes": 3226184,
+    "sha256": "b4e7798846d115f118ec79daa614f462b22fbbca550dabe72f9908eed0f71c2b"
+  },
+  "checkpoint-000040": {
+    "bytes": 3226184,
+    "sha256": "2cd08d552573869b41ace820ce05ea0273285fb09341fc8035b628355a4adc04"
+  },
+  "checkpoint-000060": {
+    "bytes": 3226184,
+    "sha256": "545711ede51085f6aa7f5af26bccbb8ce59382198189d7e1a77f731a68167c2c"
+  },
+  "checkpoint-000080": {
+    "bytes": 3226184,
+    "sha256": "52083911deec0b70ac98a676d23e511b66fb76d862d259deb3a8eb727305649a"
+  },
+  "checkpoint-000100": {
+    "bytes": 3226184,
+    "sha256": "821dfc88ed8f666b02efcb2b89506aaf610c32565fd4a487d978c5919de2860e"
+  },
+  "checkpoint-000120": {
+    "bytes": 3226184,
+    "sha256": "81a073077d44b241a010ab93d4dca36173c4cd25e51222ac5f37eb4b13e9a3e1"
+  }
+}

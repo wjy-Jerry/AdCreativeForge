@@ -10,6 +10,8 @@ The pipeline downloads publisher-resized assets at up to 256 pixels, normalizes 
 
 The retained release snapshot was processed with Pillow 11.1.0 on Windows. For byte-level verification use the committed snapshot. Output bytes from a rebuild can vary with the PNG encoder or platform newline convention. Compare original download digests and grouped item IDs as well as normalized images when rebuilding on a different platform.
 
+A second preparation on the same Windows environment reproduced the released manifest digest `bc93bb2a2f783c996a3a0a96109ee9b1ecc36db17ba25985bb94bc8097ee62c7`.
+
 ## Selection and leakage checks
 
 The eligible set uses ABO types for water bottles, mugs, drinking cups and insulated flasks, an English title, a whitelisted single color, and two photos from the official image index. Actual per-category counts follow the released manifest. Each connected component merges item IDs, all available image IDs, and normalized brand plus model-number aliases. One eligible listing per component is selected, then components are deterministically ordered with seed 173. Validation checks item IDs, group IDs and normalized image digests across splits.

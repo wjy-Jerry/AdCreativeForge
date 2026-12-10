@@ -6,6 +6,21 @@ AdCreativeForge studies how prompt design, diffusion LoRA and reference-image co
 
 [Experiments](docs/EXPERIMENTS.md) · [Technical choices](docs/TECHNICAL_CHOICES.md) · [Data card](docs/DATA_CARD.md) · [Model card](docs/MODEL_CARD.md) · [Independent review](docs/REVIEW_PROTOCOL.md) · [Interview questions](docs/INTERVIEW.md) · [Résumé](docs/RESUME.md)
 
+## Measured pilot
+
+| Result | Observation |
+| --- | --- |
+| SD 1.5 LoRA | 120 optimizer updates with checkpoint recovery on RTX 4060 Laptop. Peak PyTorch reservation was 2,128 MiB. |
+| Paired independent image test | 192 candidates across 12 held-out SKUs. Warm median generation time was 2.68 s. |
+| Reference conditioning | +0.234 DINOv2 and −0.018 CLIP in matched factorial contrasts. |
+| LoRA identity effect | +0.006 DINOv2 with a 95% product-bootstrap interval spanning zero. |
+| Localized Qwen copy | Chinese script in 24/24 Chinese requests. Claim flags in 8/12 baseline texts and 2/12 grounded texts. |
+| SVD XT probe | 14 real image-conditioned frames. Generation took 238.50 s at 4,604 MiB peak PyTorch reservation. |
+
+IP-Adapter alone led the predeclared mean ranking score. The independent human review remains pending and the image-stage metrics describe offline proxies. [Raw and paired results](sessions/pilot/metrics/aggregate.json)
+
+![Paired SD 1.5, LoRA and IP-Adapter results on test SKUs](sessions/pilot/paired-samples.png)
+
 ## Architecture
 
 ```mermaid
@@ -55,6 +70,8 @@ To match the retained training stack, install `torch==2.1.2` and `torchvision==0
 
 To generate a smaller benchmark, call `acf benchmark --help` for split, arm and product limits. `acf evaluate` checks candidate digests, records scores and ranks, and produces paired bootstrap intervals using the product as the resampling unit.
 
+Use the `p0l0i1` arm for the pilot's identity-first setting. `acf optimize` selects among a bounded set of candidates using CLIP, alternate-view DINOv2 and an OCR penalty. It accepts a LoRA adapter as an experimental option. `acf copy-one` accepts a custom product category, color, market, audience, style and output language.
+
 ## Explore results
 
 ```bash
@@ -64,6 +81,20 @@ acf demo --benchmark runs/pilot/benchmark --metrics runs/pilot/metrics \
 ```
 
 The Gradio explorer runs on loopback and displays the retained candidates and copy. Use the CLI for actual model execution. The implementation has no API-key dependency for public local artifacts.
+
+To open the recorded candidate, pass `sessions/pilot/benchmark`, `sessions/pilot/metrics` and `sessions/pilot/copy-localized/copy.jsonl` to the same command.
+
+## Reproduce the video probe
+
+```bash
+python -m pip install -e '.[video]'
+python scripts/fetch_models.py "$PWD/.cache/models" --only svd
+acf video --source data/processed/images/61izEZdhlaL.png \
+  --output runs/pilot/video --model "$PWD/.cache/models/svd" \
+  --dino "$PWD/.cache/models/dino" --seed 503
+```
+
+[Recorded clip](sessions/pilot/video/sample.mp4) · [Measurements](sessions/pilot/video/measurement.json)
 
 ## Licenses
 
